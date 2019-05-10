@@ -740,8 +740,9 @@ var cleanSeatsExpirate = function(tourId, tramo, seller, code) {
                             else if (isTimeOut)
                                 return false;
                             else
-                                return bkt.name != tramo || bkt.seller != seller || bkt.is_local_sale == false ||
-                                    bkt.code != code;
+                                //si alguna de las siguientes es verdadero entonces esta ocupado y no puede liberar el asiento
+                                // si el tramo reservado es diferente o es otro vendedor u otro codigo
+                                return bkt.name != tramo || bkt.seller != seller || bkt.code != code;
                         });
                         seat.booking_tracks = bktBookings;
                         return seat;

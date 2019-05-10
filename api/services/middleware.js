@@ -78,6 +78,7 @@ exports.ensureAuthenticated = function(...allowed) {
     Users.findOne((query),
      function(err, user) {
       if(err){
+        console.log("Error al buscar");
         return res.status(401).send({message: "Usuario no existe"});
       }
       else{
@@ -91,6 +92,7 @@ exports.ensureAuthenticated = function(...allowed) {
             next();
           }
         } else {
+          console.log("Usuario no existe");
           return res.status(401).send({message: "Usuario no existe"});
         }
       }
@@ -114,6 +116,7 @@ exports.ensureAuthenticatedForRemote = function(...allowed) {
     Users.findOne((query),
      function(err, user) {
       if(err){
+        console.log("Error al buscar");
         return res.status(401).send({message: "Usuario no existe"});
       }
       else{
@@ -127,6 +130,7 @@ exports.ensureAuthenticatedForRemote = function(...allowed) {
             next();
           }
         } else {
+          console.log("Usuario no existe");
           return res.status(401).send({message: "Usuario no existe"});
         }
       }

@@ -76,6 +76,40 @@ exports.list_all_places_for_company = function(req, res) {
     });
 };
 
+
+//este es llamado par la busqueda de reoccridos
+exports.list_all_places_for_company_add_city = function(req, res) {
+    const company = req.params.company;
+    console.log("Intentando recuperar lugares de empresa " + company);
+    CompanyPlacesModel.findOne({ id_company: company }, function(
+        err,
+        companyPlaces
+    ) {
+        //console.log(companyPlaces)
+        if (err) res.send(err);
+        else if (companyPlaces) {
+             let places = companyPlaces.places;
+            _.each(places, place => {
+                const placeCity = changeTypePlace(place);
+                if (placeCity.name) places.push(placeCity)
+
+            })
+
+            //filtrar repetidos
+            var uniquePlaces = _.map(_.groupBy(places, function(place) {
+                return place.name;
+            }), function(grouped) {
+                return grouped[0];
+            });
+
+            uniquePlaces = _.sortBy(uniquePlaces, 'name');
+            res.json(uniquePlaces);
+        } else res.json([]);
+    });
+};
+
+
+
 exports.list_all_places_for_company_domain = async function(req, res) {
     const domain = req.params.domain;
     console.log("Intentando recuperar lugares de empresa por el dominio " + domain);
