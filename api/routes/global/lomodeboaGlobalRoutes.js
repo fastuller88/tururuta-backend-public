@@ -13,6 +13,6 @@ module.exports = function(app) {
   //recuperar siguientes tours de todas las empresas
   app
     .route("/lomodeboa/global/list/tours")
-    .get(middleware.ensureAuthenticated(roles.global, roles.super), lomodeboaGlobalController.getNextToursAllCompanies);    
+    .post(middleware.ensureAuthenticated(roles.global, roles.super), lomodeboaGlobalController.getNextToursAllCompanies);    
 
 };
