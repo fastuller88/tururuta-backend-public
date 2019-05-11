@@ -55,7 +55,8 @@ exports.getNextToursAllCompanies = function(req, res) {
                         let track = JSON.parse(JSON.stringify(trk));
                         track.company = tour.company;
                         track.idTour = tour._id;
-                        const utcDeparture = track.lugar_origen.timezone.zoneName;
+                        const utcDeparture = track.lugar_origen.timezone ? track.lugar_origen.timezone.zoneName : 'America/Guayaquil';
+
                         const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
 
                         let dateSalidaConvert = moment(date_salida, "DD-MM-YYYY").format("YYYY-MM-DD")
