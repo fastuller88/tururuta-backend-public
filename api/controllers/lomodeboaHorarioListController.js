@@ -146,9 +146,12 @@ exports.searchSchedulesOneDay = function(req, res) {
                 _.each(data, (tour) => {
                     let amountSeatsUnity = tour.unity ? getAoumntSeatsUnity(tour.unity.seats) : 0;
                     _.each(tour.route.tracks, track => {
+                        track.stops = tour.route.stops;
+                        track.time_start = tour.departure;
                         track.idTour = tour._id;
                         track.unity = tour.unity;
-                        track.sales = { local: 0.00, internet: 0.00 }
+                        track.driver = tour.driver;
+                        track.sales = { local: 0.00, internet: 0.00, point: 0.00 }
                         track.id_company = tour.id_company;
                         track.seats = tour.seats;
                         const utcDeparture = track.lugar_origen.timezone ? track.lugar_origen.timezone.zoneName : 'America/Guayaquil';
@@ -162,7 +165,7 @@ exports.searchSchedulesOneDay = function(req, res) {
                             horaSalida = moment().add(tiempoHoraAntesSalida, "hour");
                             horaSalida = moment(horaSalida).tz(utcDeparture).format('HH:mm').toString();
                         }
-                        console.log("hora salida minima" + horaSalida);
+                        //console.log("hora salida minima" + horaSalida);
                         //console.log("444444444444444")
                         //console.log( moment(dateSalidaConvert).isAfter(nowDate));                        
                         if (track.departure >= moment().tz(utcDeparture).format('HH:mm').toString() && isSameDay) {
@@ -262,6 +265,7 @@ exports.findTickets = function(req, res) {
                                         let currency = tour.route.tracks[0].prices.currency;
                                         bktParse.company = tour.company;
                                         bktParse.currency = currency;
+                                        bktParse.driver = tour.driver;
                                         listSeatsBooked.push(bktParse);
                                     }
                                 });
@@ -685,7 +689,7 @@ var findTrack = function(tourId, trackId) {
     tourId = mongoose.Types.ObjectId(tourId);
     return new Promise(function(resolve, reject) {
 
-        Tour.findOne({ $and: [{ _id: tourId }] }).populate('id_company', 'name adress logo domain')
+        Tour.findOne({ $and: [{ _id: tourId }] }).populate('id_company', 'name adress logo domain terms_service')
             .exec(function(err, tours) {
                 if (err) console.log(err);
                 else {
@@ -693,7 +697,8 @@ var findTrack = function(tourId, trackId) {
                         //console.log(tours)
                         let track = tours.route.tracks[trackId];
                         track.unity = tours.unity;
-                        track.company = tours.company;
+                        track.company = tours.id_company;
+                        track.driver = tours.driver;
                         track.company.logo = frontend + tours.company.logo;
                         const utcDeparture = track.lugar_origen.timezone ? track.lugar_origen.timezone.zoneName : 'America/Guayaquil';
                         const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");

@@ -334,6 +334,75 @@ function addCity(lugar){
 
 */
 
+
+
+//agregar nueva unidad de transporte
+exports.newDriver= function(req, res) {
+    console.log("Intentando registrar nuevo conductor");
+    const data = req.body;
+    const companyId = data.companyId;
+    const driver = data.driver;
+    driver._id = new mongoose.Types.ObjectId();
+    CompanyModel.update({ _id: companyId }, { $push: { drivers: driver } },
+        (err, msg) => {
+            if (err) res.status(500).send({ message: err });
+            else res.status(200).send({ message: "OK" });
+        }
+    );
+};
+
+
+//actualizar  conductor
+exports.updateDriver = function(req, res) {
+    console.log("Intentando actualizar conductor");
+    const data = req.body;
+    const companyId = data.companyId;
+    const driver = data.driver;
+    driver._id = new mongoose.Types.ObjectId(driver._id);
+
+    let filtro = {
+        $and: [
+            { _id: companyId },
+            { "drivers._id": mongoose.Types.ObjectId(driver._id) }
+        ]
+    };
+
+    //FIXME: SE TIENE QUE CAMBIAR POR UN UPDATE CON ARRAY FILTER PARA NO REPETIR DOS VECES EL UPDATE
+    CompanyModel.updateOne({ _id: companyId }, { $pull: { drivers: { _id: mongoose.Types.ObjectId(driver._id) } } },
+        (err, msg) => {
+            console.log(msg);
+            if (err) res.status(500).send({ message: err });
+            else {
+                CompanyModel.update({ _id: companyId }, { $push: { drivers: driver } },
+                    (err, msg) => {
+                        if (err) res.status(500).send({ message: err });
+                        else res.status(200).send({ message: "OK" });
+                    }
+                );
+            }
+        }
+    );
+};
+
+//eliminar conductor
+exports.deleteDriver = function(req, res) {
+    const data = req.body;
+    const companyId = data.companyId;
+    const driver = data.driver;
+    console.log("Intentando eliminar un conductor " + driver.name);    
+    CompanyModel.updateOne({ _id: companyId }, { $pull: { drivers: { _id: mongoose.Types.ObjectId(driver._id) } } },
+        (err, company) => {
+            if (err) res.status(500).send({ message: err });
+            else res.status(200).send({ message: "OK" });
+        }
+    );
+};
+
+
+
+
+
+
 //agregar nueva unidad de transporte
 exports.newTransportUnity = function(req, res) {
     console.log("Intentando registrar nueva unidad de transporte");
@@ -341,7 +410,7 @@ exports.newTransportUnity = function(req, res) {
     const companyId = data.companyId;
     const transports = data.transports;
     transports._id = new mongoose.Types.ObjectId();
-    CompanyModel.update({ _id: companyId }, { $push: { transports: transports } },
+    CompanyModel.updateOne({ _id: companyId }, { $push: { transports: transports } },
         (err, msg) => {
             if (err) res.status(500).send({ message: err });
             else res.status(200).send({ message: "OK" });

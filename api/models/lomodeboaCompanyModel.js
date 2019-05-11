@@ -18,197 +18,208 @@ var TemaplateSchema = {};
 
 var TimeTableSchema = {};
 
+var DriverSchema = {};
+
 CompanySchema = new Schema({
-  _id: Schema.Types.ObjectId,
-  name: {
-    type: String,
-  },
-  legal_name: {
-    type: String,
-  },
-  number_indetification: {
-    type: String,
-  },
-  domain:{
-    type: String,
-  },
-  languages: [],
-  alt_spellings: {},
-  currencies: [{
-    code: String,
-    name: String,
-    symbol: String
-  }],
-  timezones:{},
-  address: {
-    type: String,
-  },
-  country: {
-    type: String,
-  },
-  email_notifications: {
-    type: String,
-  },
-  email_support: {
-    type: String,
-  },  
-  phone: {
-    type: String,
-  },
-  web: {
-    type: String,
-  },
-  logo: String,
-  status: {
-    type: String,
-    default: 'initial'
-  },
-  private: {
-    type: Boolean,
-    default: true
-  },
-  terms_service: {
-    type: String,
-  },  
-  date_created: {
-    type: Date,
-    default: Date.now
-  },
-  date_last_update: {
-    type: Date,
-    default: Date.now
-  },
-  payout:[],
-  routes: [RouteSchema],
-  transports: [TransportSchema],
-  templates: [TemaplateSchema],
-  timetables: [TimeTableSchema]
+    _id: Schema.Types.ObjectId,
+    name: {
+        type: String,
+    },
+    legal_name: {
+        type: String,
+    },
+    number_indetification: {
+        type: String,
+    },
+    domain: {
+        type: String,
+    },
+    languages: [],
+    alt_spellings: {},
+    currencies: [{
+        code: String,
+        name: String,
+        symbol: String
+    }],
+    timezones: {},
+    address: {
+        type: String,
+    },
+    country: {
+        type: String,
+    },
+    email_notifications: {
+        type: String,
+    },
+    email_support: {
+        type: String,
+    },
+    phone: {
+        type: String,
+    },
+    web: {
+        type: String,
+    },
+    logo: String,
+    status: {
+        type: String,
+        default: 'initial'
+    },
+    private: {
+        type: Boolean,
+        default: true
+    },
+    terms_service: {
+        type: String,
+    },
+    date_created: {
+        type: Date,
+        default: Date.now
+    },
+    date_last_update: {
+        type: Date,
+        default: Date.now
+    },
+    payout: [],
+    routes: [RouteSchema],
+    transports: [TransportSchema],
+    drivers: [DriverSchema],
+    templates: [TemaplateSchema],
+    timetables: [TimeTableSchema]
 });
 
 TimeTableSchema = new Schema({
-  _id: Schema.Types.ObjectId,
-  name: String,
-  active: Boolean,
-  date_created: String
+    _id: Schema.Types.ObjectId,
+    name: String,
+    active: Boolean,
+    date_created: String
 });
 
 TemaplateSchema = new Schema({
-  _id: Schema.Types.ObjectId,
-  name: String,
-  active: Boolean,
-  tours: [
-    {
-      _id: String,
-      departure: String,
-      overbooking: Boolean,
-      lead: String,
-      route: RouteSchema
-    }
-  ]
+    _id: Schema.Types.ObjectId,
+    name: String,
+    active: Boolean,
+    tours: [{
+        _id: String,
+        departure: String,
+        overbooking: Boolean,
+        lead: String,
+        route: RouteSchema
+    }]
 });
 
 TransportSchema = new Schema({
-  _id: {
-    type: Schema.Types.ObjectId
-  },
-  number: String,
-  owner: String,
-  floor: String,
-  color: String,
-  company: String,
-  type: String,
-  seats: [new Schema({ floor: Number, number: String })]
+    _id: {
+        type: Schema.Types.ObjectId
+    },
+    number: String,
+    plate: String,
+    owner: String,
+    floor: String,
+    color: String,
+    company: String,
+    type: String,
+    seats: [new Schema({ floor: Number, number: String })]
 });
 
+DriverSchema = new Schema({
+    _id: Schema.Types.ObjectId,
+    name: String,
+    type_license: String,
+    number_license: String
+});
+
+
+
 PlaceSchema = new Schema({
-  _id: {
-    type: String
-  },
-  administrative: {
-    type: String
-  },
-  city: {
-    type: String
-  },
-  country: {
-    type: String
-  },
-  countryCode: {
-    type: String
-  },
-  county: {
-    type: String
-  },
-  latlng: {
-    lat: {
-      type: String
+    _id: {
+        type: String
     },
-    lng: {
-      type: String
+    administrative: {
+        type: String
+    },
+    city: {
+        type: String
+    },
+    country: {
+        type: String
+    },
+    countryCode: {
+        type: String
+    },
+    county: {
+        type: String
+    },
+    latlng: {
+        lat: {
+            type: String
+        },
+        lng: {
+            type: String
+        }
+    },
+    name: {
+        type: String
+    },
+    suburb: {
+        type: String
+    },
+    type: {
+        type: String
+    },
+    value: {
+        type: String
     }
-  },
-  name: {
-    type: String
-  },
-  suburb: {
-    type: String
-  },
-  type: {
-    type: String
-  },
-  value: {
-    type: String
-  }
 });
 
 RouteSchema = new Schema({
-  _id: {
-    type: Schema.Types.ObjectId
-  },
-  trayecto: {
-    type: String
-  },
-  name: {
-    type: String
-  },
-  trayecto_corto: {
-    type: String
-  },
-  trayecto_extendido: {
-    type: String
-  },
-  // isreserva: {
-  //   type: Boolean
-  // },
-  fecha_creacion: {
-    type: Date,
-    default: Date.now
-  },
-  tracks: [ScheduleSchema]
+    _id: {
+        type: Schema.Types.ObjectId
+    },
+    trayecto: {
+        type: String
+    },
+    name: {
+        type: String
+    },
+    trayecto_corto: {
+        type: String
+    },
+    trayecto_extendido: {
+        type: String
+    },
+    // isreserva: {
+    //   type: Boolean
+    // },
+    fecha_creacion: {
+        type: Date,
+        default: Date.now
+    },
+    tracks: [ScheduleSchema]
 });
 
 ScheduleSchema = new Schema({
-  _id: String,
-  lugar_origen: [PlaceSchema],
-  lugar_destino: [PlaceSchema],
-  tramo: {
-    type: String
-  },
-  tramo_corto: {
-    type: String
-  },
-  tramo_extendido: {
-    type: String
-  },
-  hora_salida: {
-    type: String
-  },
-  duracion: {
-    type: String
-  },
-  isreservable: {
-    type: Boolean
-  }
+    _id: String,
+    lugar_origen: [PlaceSchema],
+    lugar_destino: [PlaceSchema],
+    tramo: {
+        type: String
+    },
+    tramo_corto: {
+        type: String
+    },
+    tramo_extendido: {
+        type: String
+    },
+    hora_salida: {
+        type: String
+    },
+    duracion: {
+        type: String
+    },
+    isreservable: {
+        type: Boolean
+    }
 });
 
 module.exports = mongoose.model("Companies_", CompanySchema);

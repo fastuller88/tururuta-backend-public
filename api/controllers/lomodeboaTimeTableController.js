@@ -114,6 +114,7 @@ exports.findTours = function(req, res) {
                 findTemplate(data).then(function(template) {
                     let name = template[0].name;
                     let result = tours.length > 0 ? tours : [];
+                    result =  _.sortBy(result, "departure");
                     let objRes = {
                         name: name,
                         tours: result

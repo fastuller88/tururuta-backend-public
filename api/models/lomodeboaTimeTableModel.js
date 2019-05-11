@@ -36,6 +36,7 @@ var BktSchema = new Schema({
   id_tour: String,
   route: {},
   unity:{},
+  driver:{},
   passanger: {
     // name: String,
     // last_name: String,
@@ -71,6 +72,7 @@ var TourSchema = new Schema({
   lead: Number,
   overbooking: Boolean,
   unity: {},
+  driver: {},
   prices: {
     _id: Schema.Types.ObjectId,
     name: String
