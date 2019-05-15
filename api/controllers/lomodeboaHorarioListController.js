@@ -203,15 +203,17 @@ exports.findTickets = function(req, res) {
     let agentName = data.agent;
     let codeTicket = data.codeTicket;
     let tourId = data.tour;
-    let shortdate = moment(data.shortdate, "DD-MM-YYYY").isValid() ? moment(data.shortdate, "DD-MM-YYYY").format("YYYY-MM-DD") : '';
+    let shortdate = moment(data.shortdate, "DD-MM-YYYY").isValid() ? moment(data.shortdate, "DD-MM-YYYY").subtract(1, "days").format("YYYY-MM-DD") : '';
+    let shortdateF = moment(data.shortdateF, "DD-MM-YYYY").isValid() ? moment(data.shortdateF, "DD-MM-YYYY").add(1, "days").format("YYYY-MM-DD") : '';
     let numberUnity = data.unity;
-    console.log('Intentando recuperar tickets de una empresa entre' + since + ' y ' + until);
+    console.log('Intentando recuperar tickets de una empresa entre' + since + ' y ' + until + 'o ' + shortdate + ' y ' + shortdateF);
     //console.log('codeti' + codeTicket);
     let filter = [
         { "id_company": companyId }
     ];
-    Tour.find({ $and: filter }).populate('seats.booking_tracks.seller', 'name')
+    Tour.find({ $and: filter }).populate('seats.booking_tracks.seller', 'name').populate('id_company', 'name logo domain terms_service')
         .exec(function(err, data) {
+            //console.log(data)
             if (err) {
                 console.log(err);
                 res.status(200).send({ message: err })
@@ -222,7 +224,7 @@ exports.findTickets = function(req, res) {
                         _.each(tour.seats, seat => {
                             if (seat.booking_tracks.length > 0) {
                                 _.each(seat.booking_tracks, bkt => {
-                                    console.log(bkt)
+                                    //console.log(bkt)
                                     bkt.number = seat.number;
                                     bkt.unity = tour.unity;
                                     bkt.id_tour = tour._id;
@@ -238,9 +240,13 @@ exports.findTickets = function(req, res) {
                                     let dateBooking = moment(bkt.date_created, "YYYY-MM-DD");
                                     //console.log("fecha booking convertida " + dateBooking);
                                     let isBetween = dateBooking.isBetween(moment(since, "YYYY-MM-DD"), moment(until, "YYYY-MM-DD"));
+
+                                    let dateShortDate = moment(bkt.shortdate, "YYYY-MM-DD");
+
+                                    let isBetweenDeparture  = dateShortDate.isBetween(moment(shortdate, "YYYY-MM-DD"), moment(shortdateF, "YYYY-MM-DD"));
                                     //console.log("Booking esta entre las fechas " + isBetween);
                                     let isTrack = trackName == "" ? true : (trackName == bkt.track)
-                                    let isShortDate = shortdate == "" ? true : tour.shortdate == shortdate;
+                                    //let isShortDate = shortdate == "" ? true : tour.shortdate == shortdate;
                                     //console.log(shortdate)
                                     let isUnity = numberUnity == "" ? true : tour.unity.number == numberUnity;
                                     let fullName = 'Temporal';
@@ -259,12 +265,14 @@ exports.findTickets = function(req, res) {
                                     let isTour = tourId == "" ? true : tour._id == tourId;
 
                                     if (tour._id == tourId || (since == "" && until == "")) isBetween = true;
+                                    if (tour._id == tourId || (shortdate == "" && shortdateF == "")) isBetweenDeparture = true;
                                     //console.log(isBetween, isTrack, isPassanger, isCodeTicket, isTour, isAgent, isShortDate, isUnity)
-                                    if (isBetween && isTrack && isPassanger && isCodeTicket && isTour && isAgent && isShortDate && isUnity) {
+                                    if (isBetween && isBetweenDeparture && isTrack && isPassanger && isCodeTicket && isTour && isAgent && isUnity) {
                                         // copia profunda de un objeto
                                         let bktParse = JSON.parse(JSON.stringify(bkt));
                                         let currency = tour.route.tracks[0].prices.currency;
-                                        bktParse.company = tour.company;
+                                        bktParse.company = tour.id_company;
+                                        bktParse.company.logo = frontend + tour.company.logo;
                                         bktParse.currency = currency;
                                         bktParse.driver = tour.driver;
                                         listSeatsBooked.push(bktParse);
