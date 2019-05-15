@@ -21,6 +21,7 @@ exports.listAllCompanies = function(req, res) {
                 let c = {
                     name: company.name,
                     logo: config.URLWEB + company.logo,
+                    domain: company.domain,
                 }
                 return c;
             });

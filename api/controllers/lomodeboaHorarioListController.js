@@ -13,6 +13,7 @@ var _ = require("underscore");
 const config = require('../../config');
 const helpers = require('./helpers');
 var frontend = config.URLWEB;
+var clientController = require('../controllers/lomodeboaClientController');
 
 
 exports.searchSchedules = function(req, res) {
@@ -965,6 +966,7 @@ exports.payBookingSeat = function(req, res) {
                             if (passangers.indexOf(passanger) + 1 == passangers.length) {
                                 console.log("xxxxxxxxxxxxxxxxxxxxxxxxxxx asientos pagadados: " + parsePassangers.length + " xxxxxxxxxxxxxxxxxxxxx")
                                 createPayment(tourId, trackCities, passangers, paymentData, track, data.companyId);
+                                clientController.addNewClients(passangers, data.companyId);
                                 res.status(200).send({ message: 'OK', data: parsePassangers });
                             }
                         }

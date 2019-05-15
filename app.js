@@ -30,6 +30,7 @@ require('./api/models/lomodeboaCompanyPlacesModel');
 require('./api/models/lomodeboaPlacesModel');
 require('./api/models/lomodeboaTimeTableModel');
 require('./api/models/lomodeboaPaymentsModel');
+require('./api/models/lomodeboaClientsModel');
 
 
 
@@ -68,6 +69,7 @@ var routesSchedule = require('./api/routes/lomodeboaHorarioListRoutes');
 var routesTimeTable = require('./api/routes/lomodeboaTimeTableRoutes');
 var routesPayment = require('./api/routes/lomodeboaPaymentRoutes');
 var routesGlobal = require('./api/routes/global/lomodeboaGlobalRoutes');
+var routesClient = require('./api/routes/lomodeboaClientRoutes');
 
 
 routesUser(app);
@@ -82,6 +84,7 @@ routesSchedule(app);
 routesTimeTable(app);
 routesPayment(app);
 routesGlobal(app);
+routesClient(app);
 
 
 //app.use(authenticate);
