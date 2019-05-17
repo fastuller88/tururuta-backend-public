@@ -243,7 +243,7 @@ exports.findTickets = function(req, res) {
 
                                     let dateShortDate = moment(bkt.shortdate, "YYYY-MM-DD");
 
-                                    let isBetweenDeparture  = dateShortDate.isBetween(moment(shortdate, "YYYY-MM-DD"), moment(shortdateF, "YYYY-MM-DD"));
+                                    let isBetweenDeparture = dateShortDate.isBetween(moment(shortdate, "YYYY-MM-DD"), moment(shortdateF, "YYYY-MM-DD"));
                                     //console.log("Booking esta entre las fechas " + isBetween);
                                     let isTrack = trackName == "" ? true : (trackName == bkt.track)
                                     //let isShortDate = shortdate == "" ? true : tour.shortdate == shortdate;
@@ -551,7 +551,10 @@ exports.bookingSeat = function(req, res) {
     console.log("Intentando reservar asiento " + tourId);
     const seat = data.seat;
     seat.booking_tracks[0].time_expire = moment().add(config.MINUTES_ALLOW_FINISH_BOOKING, 'minutes').unix();
-    seat.booking_tracks[0].date_created = moment().format();
+    //const utcDeparture = track.lugar_origen.timezone.zoneName; // Tomar dinámicamente la zona horaria
+    const utcDeparture = 'America/Guayaquil';
+    const nowDate = moment().tz(utcDeparture);
+    seat.booking_tracks[0].date_created = nowDate;
     seat.booking_tracks[0].seller = mongoose.Types.ObjectId(seat.booking_tracks[0].seller);
     Tour.findOne({ _id: tourId, "seats.number": seat.number },
         (err, tour) => {
