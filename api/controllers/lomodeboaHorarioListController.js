@@ -553,8 +553,11 @@ exports.bookingSeat = function(req, res) {
     seat.booking_tracks[0].time_expire = moment().add(config.MINUTES_ALLOW_FINISH_BOOKING, 'minutes').unix();
     //const utcDeparture = track.lugar_origen.timezone.zoneName; // Tomar dinámicamente la zona horaria
     const utcDeparture = 'America/Guayaquil';
-    const nowDate = moment().tz(utcDeparture);
+    const nowDate = moment().tz(utcDeparture).format();
     seat.booking_tracks[0].date_created = nowDate;
+
+
+
     seat.booking_tracks[0].seller = mongoose.Types.ObjectId(seat.booking_tracks[0].seller);
     Tour.findOne({ _id: tourId, "seats.number": seat.number },
         (err, tour) => {
@@ -900,9 +903,13 @@ function createPayment(tourId, track, passangers, paymentData, trackDetail, comp
         return booking;
     });
 
+    //TODO: CAMBIAR ESTO PARA TOMAR DINAMICAMENTE LA ZONA HORARIA DE LA EMPRESA
+    const utcDeparture = 'America/Guayaquil';
+    const nowDate = moment().tz(utcDeparture).format();
+
     const payment = {
         _id: paymentData.id,
-        date_created: moment().format(),
+        date_created: nowDate,
         total: paymentData.total,
         status: 'successful',
         client: paymentData.payer,
