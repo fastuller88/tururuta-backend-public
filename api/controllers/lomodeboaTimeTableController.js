@@ -114,7 +114,7 @@ exports.findTours = function(req, res) {
                 findTemplate(data).then(function(template) {
                     let name = template[0].name;
                     let result = tours.length > 0 ? tours : [];
-                    result =  _.sortBy(result, "departure");
+                    result = _.sortBy(result, "departure");
                     let objRes = {
                         name: name,
                         tours: result
@@ -198,7 +198,7 @@ var configTours = function(data) {
                     //console.log(result[0]);
                     //console.log(rutaCustom);
 
-                    let companyParse = {name: company.name, adress: company.address, telephone: company.phone, logo:company.logo, domain: company.domain};
+                    let companyParse = { name: company.name, adress: company.address, telephone: company.phone, logo: company.logo, domain: company.domain };
                     let tourCustom = {
                         _id: mongoose.Types.ObjectId(),
                         id_company: companyId,
@@ -283,12 +283,12 @@ exports.addOneTour = function(req, res) {
     if (_.has(data, "date")) {
         //elimina los tours del dia DATE
         //deleteTours(data).then(function(result) {
-            configTours(data).then(function(tours) {
-                Tour.insertMany(tours, function(err) {
-                    if (err) res.status(500).send({ message: err });
-                    else res.status(200).send({ message: "OK" });
-                });
+        configTours(data).then(function(tours) {
+            Tour.insertMany(tours, function(err) {
+                if (err) res.status(500).send({ message: err });
+                else res.status(200).send({ message: "OK", data: tours });
             });
+        });
         //});
     }
 };
@@ -299,45 +299,111 @@ exports.updateOneTour = function(req, res) {
     const tour = data.tour;
     let hasTickets = data.tickets;
     const messageForPassangers = data.mensaje;
-    //console.log(messageForPassangers)
+    // console.log(data)
     const departure = tour.departure;
     const unity = tour.unity;
-    if(hasTickets){
-        Tour.updateOne(
-            {_id: tour._id },
-            { $set: {"departure":  departure, "unity": unity}},
+    if (hasTickets) {
+        Tour.updateOne({ _id: tour._id }, { $set: { "departure": departure, "unity": unity } },
             (err, to) => {
-                if (err){
+                if (err) {
                     console.log(err);
                     res.status(500).send({ message: err });
-                }
-                else{
+                } else {
                     notifyAllPassanger(tour, messageForPassangers);
                     console.log(to);
                     res.status(200).send({ message: "OK" });
                 }
             }
         );
-    }else{
-        Tour.updateOne(
-            {_id: tour._id },
-            {$set: tour}, {upsert:true},
-            (err, to) => {
-                if (err){
-                    console.log(err);
-                    res.status(500).send({ message: err });
-                }
-                else{
-                    console.log(to);
-                    res.status(200).send({ message: "OK" });
-                }
-            }
-        );
+
+    } else {
+        console.log("actualizar todo el one tour " + tour._id);
+        configOneTourForUpdate(data).then(function(tourConfigured) {
+            //console.log(tourConfigured)
+            Tour.updateOne({ _id: tour._id }, { $set: tourConfigured }, { upsert: true },
+                (err, to) => {
+                    if (err) {
+                        console.log(err);
+                        res.status(500).send({ message: err });
+                    } else {
+                        console.log(to);
+                        res.status(200).send({ message: "OK" });
+                    }
+                });
+        }).catch(err => {
+            console.log(err)
+            res.status(500).send({ message: err });
+        });
     }
 
-};
+}
 
-function notifyAllPassanger(tour, message){
+
+function configOneTourForUpdate(data) {
+    console.log(data)
+   let tour = data.tour;
+   console.log(data)
+   const timetableId = mongoose.Types.ObjectId(data.timetableId);
+    const companyId = mongoose.Types.ObjectId(data.companyId);
+    return new Promise(function(resolve, reject) {
+        console.log("Configurando para la empresa ************** " + companyId);
+        CompanyModel.findOne({ $and: [{ _id: companyId }] }, function(
+            err,
+            company
+        ) {
+            let result = _.filter(company.routes, route => {
+                return route._id == tour.route._id;
+            });
+            let ruta = result[0];
+            let rutaCustom = _.map(ruta.tracks, track => {
+                let priceCustom = _.filter(track.prices, price => {
+                    return price._id == tour.prices._id;
+                });
+                let departure = sumOfTimes(
+                    tour.departure,
+                    track.tiempo_acumulado_salida
+                );
+                let departureSplit = departure.split(":");
+                departure = departureSplit[0] + ":" + departureSplit[1];
+                let amountDayDeparture = departureSplit[2];
+                let arrival_time = sumOfTimes(
+                    departure,
+                    track.duracion_horas + ":" + track.duracion_minutos
+                );
+                let shortdate = moment(tour.shortdate, "YYYY-MM-DD")
+                    .add(amountDayDeparture, "d")
+                    .format("YYYY-MM-DD");
+                track.arrival_time = arrival_time;
+                track.prices = priceCustom[0];
+                track.departure = departure;
+                track.shortdate = shortdate;
+                track.isbooking = priceCustom[0].isbooking;
+                return track;
+            });
+            result.tracks = rutaCustom;
+            let companyParse = { name: company.name, adress: company.address, telephone: company.phone, logo: company.logo, domain: company.domain };
+            let tourCustom = {
+                _id: tour._id,
+                id_company: companyId,
+                id_timetable: timetableId,
+                date: tour.date,
+                date_created: moment().format(),
+                shortdate: tour.shortdate,
+                departure: tour.departure,
+                lead: tour.lead,
+                overbooking: tour.overbooking,
+                route: result[0],
+                prices: tour.prices,
+                unity: tour.unity,
+                company: companyParse
+            };
+            resolve(tourCustom)
+        });
+    });
+
+}
+
+function notifyAllPassanger(tour, message) {
     console.log("TODO: notificar pasajeros " + message)
     //TODO: enviar correos electrónico informando el cambio
 }
@@ -519,14 +585,14 @@ var deleteTours = function(data) {
             (err, tours) => {
                 if (err) console.log(err);
                 else {
-                    if(tours.length > 0){
-                        _.each(tours, tour=>{
+                    if (tours.length > 0) {
+                        _.each(tours, tour => {
                             tryToDeleteOneTour(tour);
                             if (tours.indexOf(tour) + 1 == tours.length) {
                                 resolve()
                             }
                         })
-                    }else{
+                    } else {
                         reject()
                     }
                 }
@@ -544,7 +610,7 @@ exports.deleteOneTour = function(req, res) {
     let data = req.body;
     let tour = data.tour;
     tryToDeleteOneTour(tour).then(result => {
-        if(result)
+        if (result)
             res.status(200).send({ message: "ok" });
         else
             res.status(500).send({ message: "No se puede eliminar" });
@@ -557,28 +623,27 @@ exports.deleteOneTour = function(req, res) {
 var tryToDeleteOneTour = function(tour) {
     //console.log(data)
     return new Promise(function(resolve, reject) {
-    let seats = tour.seats;
-    let counterBooking = 0;
-    _.each(seats, (seat)=>{
-        let tracksBooked = _.filter(seat.booking_tracks, (bkt)=>{
-          return bkt.is_payment == true
+        let seats = tour.seats;
+        let counterBooking = 0;
+        _.each(seats, (seat) => {
+            let tracksBooked = _.filter(seat.booking_tracks, (bkt) => {
+                return bkt.is_payment == true
+            });
+            if (tracksBooked.length > 0)
+                counterBooking++;
         });
-        if(tracksBooked.length > 0)
-          counterBooking++;
-    });
-    if(counterBooking == 0){
-        Tour.deleteOne(
-            {_id: tour._id },
-            (err) => {
-                if (err)
-                    console.log(err)
-                else{
-                    console.log("eliminado correctamente " + tour._id);
-                    resolve(true)
+        if (counterBooking == 0) {
+            Tour.deleteOne({ _id: tour._id },
+                (err) => {
+                    if (err)
+                        console.log(err)
+                    else {
+                        console.log("eliminado correctamente " + tour._id);
+                        resolve(true)
+                    }
                 }
-            }
-        );
-    }else resolve(false)
+            );
+        } else resolve(false)
     })
 }
 
@@ -598,11 +663,10 @@ exports.deleteTours = function(req, res) {
             if (listDates.indexOf(actualDate) + 1 == listDates.length) {
                 res.status(200).send({ message: "ok" });
             }
-        }, err=>{
+        }, err => {
             console.log(err)
-            res.status(500).send({message: "problemas en la eliminación"})
-            }
-        );
+            res.status(500).send({ message: "problemas en la eliminación" })
+        });
     });
 };
 
@@ -631,26 +695,24 @@ exports.deleteEmptyTimeTable = function(req, res) {
     console.log("intenando eliminar timetable vacío...");
     let data = req.body;
     const companyId = mongoose.Types.ObjectId(data.companyId);
-    let timetableId =  mongoose.Types.ObjectId(data.timetableId);
-    hasTourTimetable(data).then(function(result){
-          if(!result){
-            CompanyModel.updateOne(
-              {
-                $and: [{ _id: companyId }, { "timetables._id": timetableId }]
-              },
-              { $pull: { "timetables":  {"_id" : timetableId}} },
-              (err, company) => {
-                if (err){
-                    console.log(err);
-                    res.status(500).send({ message: err });
-                }else {
-                    console.log(company);
-                    console.log("eliminado correctamente");
-                    res.status(200).send({ message: "ok" });
+    let timetableId = mongoose.Types.ObjectId(data.timetableId);
+    hasTourTimetable(data).then(function(result) {
+        if (!result) {
+            CompanyModel.updateOne({
+                    $and: [{ _id: companyId }, { "timetables._id": timetableId }]
+                }, { $pull: { "timetables": { "_id": timetableId } } },
+                (err, company) => {
+                    if (err) {
+                        console.log(err);
+                        res.status(500).send({ message: err });
+                    } else {
+                        console.log(company);
+                        console.log("eliminado correctamente");
+                        res.status(200).send({ message: "ok" });
+                    }
                 }
-              }
             );
-        }else{
+        } else {
             res.status(500).send({ message: "El timetable tiene tours" });
         }
     });
@@ -660,33 +722,31 @@ exports.deleteEmptyTimeTable = function(req, res) {
 exports.changeSatusTimeTable = function(req, res) {
     let data = req.body;
     let companyId = data.companyId;
-    let timeTableId =  mongoose.Types.ObjectId(data.timetableId);    
+    let timeTableId = mongoose.Types.ObjectId(data.timetableId);
     console.log(data.status)
     var status = (/true/i).test(data.status);
     console.log("****************intentando cambiar status de timetable a " + !status);
-    hasTourTimetable(data).then(function(result){
-        if(!result){
-            CompanyModel.updateOne(
-              {
-                $and: [{ _id: companyId }, { "timetables._id": timeTableId }]
-              },
-              { $set: { "timetables.$.active":  !status} },
-              // {
-              // arrayFilters: [{"timetable._id":timeTableId}]
-              // },
-              (err, company) => {
-                if (err){
-                    console.log(err);
-                    res.status(500).send({ message: err });
-                }else {
-                    console.log(company);
-                    console.log("actualizado correctamente");
-                    res.status(200).send({ message: "ok" });
+    hasTourTimetable(data).then(function(result) {
+        if (!result) {
+            CompanyModel.updateOne({
+                    $and: [{ _id: companyId }, { "timetables._id": timeTableId }]
+                }, { $set: { "timetables.$.active": !status } },
+                // {
+                // arrayFilters: [{"timetable._id":timeTableId}]
+                // },
+                (err, company) => {
+                    if (err) {
+                        console.log(err);
+                        res.status(500).send({ message: err });
+                    } else {
+                        console.log(company);
+                        console.log("actualizado correctamente");
+                        res.status(200).send({ message: "ok" });
+                    }
                 }
-              }
             );
-        }else{
-             res.status(500).send({ message: "No se puede eliminar porque tiene recorridos" });
+        } else {
+            res.status(500).send({ message: "No se puede eliminar porque tiene recorridos" });
         }
     });
 
@@ -701,7 +761,7 @@ function hasTourTimetable(data) {
     return new Promise(function(resolve, reject) {
         let companyId = data.companyId;
         let now = moment().format("YYYY-MM-DD");
-        let timeTableId =  mongoose.Types.ObjectId(data.timetableId);
+        let timeTableId = mongoose.Types.ObjectId(data.timetableId);
         console.log(
             "****** ejecuntado hasTourTimeTables ******* " +
             timeTableId +
@@ -717,17 +777,17 @@ function hasTourTimetable(data) {
                 ]
             },
             function(err, tours) {
-                console.log("-----------"+tours.length)
+                console.log("-----------" + tours.length)
                 if (err) {
                     resolve(false);
                 } else {
                     let result = _.filter(tours, tour => {
-                        return !moment(now).isAfter(moment(tour.shortdate, "YYYY-MM-DD")) ||  now == tour.shortdate
+                        return !moment(now).isAfter(moment(tour.shortdate, "YYYY-MM-DD")) || now == tour.shortdate
                     });
                     console.log(result.length)
-                    if (result.length == 0){
+                    if (result.length == 0) {
                         resolve(false)
-                    }else {
+                    } else {
                         resolve(true)
                     }
                 }

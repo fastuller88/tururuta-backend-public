@@ -161,7 +161,7 @@ exports.searchSchedulesOneDay = function(req, res) {
                         //console.log("El momento para UTC del origen es " + utcDeparture + "con fecha " + nowDate);
                         let dateSalidaConvert = moment(date_salida, "DD-MM-YYYY").format("YYYY-MM-DD")
                         if (dateSalidaConvert.toString() == nowDate.toString()) {
-                            console.log("misma fecha")
+                            // console.log("misma fecha")
                             isSameDay = true;
                             horaSalida = moment().add(tiempoHoraAntesSalida, "hour");
                             horaSalida = moment(horaSalida).tz(utcDeparture).format('HH:mm').toString();
@@ -888,7 +888,7 @@ function isCancelled(track, bookingTracks) {
 
 // crea el documento de pago
 //NOTE: cuando son multiples trayectos se recibira del mismo pasajero varios tickets
-function createPayment(tourId, track, passangers, paymentData, trackDetail, companyId) {
+function createPayment(tourId, track, passangers, paymentData, trackDetail, companyId, idBooking) {
     let detailPayment = _.map(passangers, passanger => {
         const booking = {
             track_name: track,
@@ -909,6 +909,7 @@ function createPayment(tourId, track, passangers, paymentData, trackDetail, comp
 
     const payment = {
         _id: paymentData.id,
+        id_booking: idBooking,
         date_created: nowDate,
         total: paymentData.total,
         status: 'successful',
@@ -949,7 +950,7 @@ exports.payBookingSeat = function(req, res) {
         let dataCounter = { sequenceName: "tickets", companyId: mongoose.Types.ObjectId(data.companyId) }
         //const new_seat = {numero_asiento: numero_asiento, tramo_reservado: tramo_reser}
         let options = { upsert: true, new: true, setDefaultsOnInsert: true };
-
+        let idBooking = Math.random().toString(36).substr(2, 5);
         _.each(passangers, passanger => {
             let number = parseInt(passanger.number);
             console.log("reservado asiento " + number + " para el tramo " + track);
@@ -958,6 +959,7 @@ exports.payBookingSeat = function(req, res) {
                 let ticketNumberCompose = contador.sequence_value + "-" + cadena;
                 let parsePass = _.clone(passanger);
                 parsePass.ticket_code = ticketNumberCompose;
+                parsePass.id_booking = idBooking;
                 parsePassangers.push(parsePass);
                 //console.log("++++++++++++++++contador+++++++++++++++ " + ticketNumberCompose);
                 let paymentBkt = { id_payment: paymentData.id, channel: paymentData.channel, total: passanger.value, status: 'successful' }
@@ -967,7 +969,8 @@ exports.payBookingSeat = function(req, res) {
                             "seats.$[seat].booking_tracks.$[bkt].is_payment": true,
                             "seats.$[seat].booking_tracks.$[bkt].status": 'paid',
                             "seats.$[seat].booking_tracks.$[bkt].payments": [paymentBkt],
-                            "seats.$[seat].booking_tracks.$[bkt].ticket_code": ticketNumberCompose
+                            "seats.$[seat].booking_tracks.$[bkt].ticket_code": ticketNumberCompose,
+                            "seats.$[seat].booking_tracks.$[bkt].id_booking": idBooking
                         }
                     }, {
                         arrayFilters: [
@@ -983,7 +986,7 @@ exports.payBookingSeat = function(req, res) {
                             //console.log(tour);
                             if (passangers.indexOf(passanger) + 1 == passangers.length) {
                                 console.log("xxxxxxxxxxxxxxxxxxxxxxxxxxx asientos pagadados: " + parsePassangers.length + " xxxxxxxxxxxxxxxxxxxxx")
-                                createPayment(tourId, trackCities, passangers, paymentData, track, data.companyId);
+                                createPayment(tourId, trackCities, passangers, paymentData, track, data.companyId, idBooking);
                                 clientController.addNewClients(passangers, data.companyId);
                                 res.status(200).send({ message: 'OK', data: parsePassangers });
                             }
