@@ -78,7 +78,7 @@ exports.searchSchedules = function(req, res) {
                         //console.log("El momento para UTC del origen es " + utcDeparture + "con fecha " + nowDate);
                         let dateSalidaConvert = moment(date_salida, "DD-MM-YYYY").format("YYYY-MM-DD")
                         if (dateSalidaConvert.toString() == nowDate.toString()) {
-                            console.log("misma fecha")
+                            // console.log("misma fecha")
                             if (isGlobal) {
                                 let lead = tour.lead;
                                 horaSalida = moment().add(lead, "m");
@@ -875,7 +875,6 @@ function isCancelled(track, bookingTracks) {
         if (bookingTracks.length > 0) {
             _.each(bookingTracks, bkt => {
                 if (bkt.name == track) {
-                    console.log("track");
                     isCancelled = bkt.status == "cancelled" ? true : false;
                 }
 
@@ -951,7 +950,7 @@ exports.payBookingSeat = function(req, res) {
         //const new_seat = {numero_asiento: numero_asiento, tramo_reservado: tramo_reser}
         let options = { upsert: true, new: true, setDefaultsOnInsert: true };
         let idBooking = Math.random().toString(36).substr(2, 5);
-        _.each(passangers, passanger => {
+        _.each(passangers, (passanger, index) => {
             let number = parseInt(passanger.number);
             console.log("reservado asiento " + number + " para el tramo " + track);
             helpers.getNextSequenceValue(dataCounter, function(err, contador) {
@@ -995,6 +994,7 @@ exports.payBookingSeat = function(req, res) {
                 );
             });
 
+            console.log("pagando pasajero # " + index );
 
 
 
