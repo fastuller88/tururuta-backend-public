@@ -665,8 +665,10 @@ exports.getSeatsOfTour = function(req, res) {
     const tramo = req.params.tramo;
     const userId = req.params.idUser;
     const code = req.params.code;
+    const isGlobal = req.params.global == "true" ? true : false;
+    console.log("+++++++++++++++++++"  + isGlobal + "/////////////////////////4/////////////////////////////////////////////")
     console.log("Recuperando asientos de" + tourId + " para el tramo " + tramo);
-    findTrack(tourId, tramo).then(function(track) {
+    findTrack(tourId, tramo, isGlobal).then(function(track) {
             cleanSeatsExpirate(tourId, track.tramo_extendido, userId, code).then(function(result) {
                 findSeatsForTrack(tourId, track.tramo_extendido).then(function(seats) {
                     res.status(200).send({ seats: seats, tramo: track.tramo_extendido, track: track, tramo_cities: track.tramo })
@@ -685,8 +687,9 @@ exports.getReloadSeatsOfTour = function(req, res) {
     const tramo = req.params.tramo;
     const userId = req.params.idUser;
     const code = req.params.code;
+    const isGlobal = req.params.global == "true" ? true : false;
     console.log("Recargando asientos de" + tourId + " para el tramo " + tramo);
-    findTrack(tourId, tramo).then(function(track) {
+    findTrack(tourId, tramo, isGlobal).then(function(track) {
             findSeatsForTrack(tourId, track.tramo_extendido).then(function(seats) {
                 res.status(200).send({ seats: seats, tramo: track.tramo_extendido, track: track })
             });
@@ -699,7 +702,7 @@ exports.getReloadSeatsOfTour = function(req, res) {
 
 
 //obtener el nombre del tramo
-var findTrack = function(tourId, trackId) {
+var findTrack = function(tourId, trackId, isGlobal = false) {
     console.log("Recuperando track de" + tourId + " para el tramo " + trackId);
     tourId = mongoose.Types.ObjectId(tourId);
     return new Promise(function(resolve, reject) {
@@ -715,12 +718,14 @@ var findTrack = function(tourId, trackId) {
                         track.company = tours.id_company;
                         track.driver = tours.driver;
                         track.company.logo = frontend + tours.company.logo;
+                        track.isActiveSaleInternet = track.prices.types[1].active;
                         const utcDeparture = track.lugar_origen.timezone ? track.lugar_origen.timezone.zoneName : 'America/Guayaquil';
                         const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
                         let nowTime = moment().tz(utcDeparture).format('HH:mm').toString();
                         let dateDepartureTour = track.shortdate;
                         let timeDepartureTour = track.departure;
-                        if ((nowDate == dateDepartureTour && nowTime <= timeDepartureTour) || (nowDate < dateDepartureTour))
+                        const isAviableToSale = isGlobal ? track.isActiveSaleInternet : true;   
+                        if ((isAviableToSale && nowDate == dateDepartureTour && nowTime <= timeDepartureTour) || (nowDate < dateDepartureTour))
                             resolve(track);
                         else
                             reject("El tour ya no esta disponible");

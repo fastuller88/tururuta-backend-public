@@ -18,7 +18,7 @@ module.exports = function(app) {
         .post(middleware.ensureAuthenticated(roles.admin, roles.agent, roles.global), lomodeboaHorarioListControllers.bookingSeat);
     //obtener la lista de asientos ocupados y borrar los quen han caducado
     app
-        .route("/lomodeboa/admin/tour/seats/:idTour/:tramo/:idUser/:code")
+        .route("/lomodeboa/admin/tour/seats/:idTour/:tramo/:idUser/:code/:global")
         .get(middleware.ensureAuthenticated(roles.admin, roles.agent, roles.global), lomodeboaHorarioListControllers.getSeatsOfTour);
 
     //recargar la lista de asientos ocupados sin borrar los propios

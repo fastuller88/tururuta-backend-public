@@ -56,17 +56,17 @@ exports.getNextToursAllCompanies = function(req, res) {
                         let track = JSON.parse(JSON.stringify(trk));
                         track.company = tour.company;
                         track.idTour = tour._id;
+                        const isActiveSaleInternet = trk.prices.types[1].active;
+                        track.isActiveSaleInternet = isActiveSaleInternet;
+                        track.hasUnity = tour.unity ? true : false;
                         const utcDeparture = track.lugar_origen.timezone ? track.lugar_origen.timezone.zoneName : 'America/Guayaquil';
-
                         const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
-
                         let dateSalidaConvert = moment(date_salida, "DD-MM-YYYY").format("YYYY-MM-DD")
                         if (dateSalidaConvert.toString() == nowDate.toString()) {
-                            console.log("misma fecha")
+                            // console.log("misma fecha")
                             let lead = tour.lead;
                             horaSalida = moment().add(lead, "m");
                             horaSalida = moment(horaSalida).tz(utcDeparture).format('HH:mm').toString();
-
                         }
 
                         if (track.isbooking && track.shortdate == dateSalidaConvert && track.departure >= horaSalida && track.master_path) {

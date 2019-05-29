@@ -211,6 +211,7 @@ var configTours = function(data) {
                         overbooking: tour.overbooking,
                         route: result[0],
                         prices: tour.prices,
+                        driver: tour.driver,
                         unity: tour.unity,
                         company: companyParse
                     };
@@ -262,7 +263,7 @@ exports.updateTours = function(req, res) {
 
 
 //esta es otra versión de update tours para cuando se hace un por uno y no
-//toda la lista como versión previa
+//toda la lista como la versión previa
 exports.addOneTour = function(req, res) {
     const data = req.body;
     const companyId = mongoose.Types.ObjectId(data.companyId);
@@ -302,48 +303,50 @@ exports.updateOneTour = function(req, res) {
     // console.log(data)
     const departure = tour.departure;
     const unity = tour.unity;
-    if (hasTickets) {
-        Tour.updateOne({ _id: tour._id }, { $set: { "departure": departure, "unity": unity } },
+    const driver = tour.driver;
+    const prices = tour.prices;
+    // if (hasTickets) {
+    //     Tour.updateOne({ _id: tour._id }, { $set: { "departure": departure, "unity": unity, "driver" : driver, "prices": prices } },
+    //         (err, to) => {
+    //             if (err) {
+    //                 console.log(err);
+    //                 res.status(500).send({ message: err });
+    //             } else {
+    //                 notifyAllPassanger(tour, messageForPassangers);
+    //                 console.log(to);
+    //                 res.status(200).send({ message: "OK" });
+    //             }
+    //         }
+    //     );
+
+    // } else {
+    console.log("actualizar todo el one tour " + tour._id);
+    configOneTourForUpdate(data, hasTickets).then(function(tourConfigured) {
+        //console.log(tourConfigured)
+        Tour.updateOne({ _id: tour._id }, { $set: tourConfigured }, { upsert: true },
             (err, to) => {
                 if (err) {
                     console.log(err);
                     res.status(500).send({ message: err });
                 } else {
-                    notifyAllPassanger(tour, messageForPassangers);
                     console.log(to);
                     res.status(200).send({ message: "OK" });
                 }
-            }
-        );
-
-    } else {
-        console.log("actualizar todo el one tour " + tour._id);
-        configOneTourForUpdate(data).then(function(tourConfigured) {
-            //console.log(tourConfigured)
-            Tour.updateOne({ _id: tour._id }, { $set: tourConfigured }, { upsert: true },
-                (err, to) => {
-                    if (err) {
-                        console.log(err);
-                        res.status(500).send({ message: err });
-                    } else {
-                        console.log(to);
-                        res.status(200).send({ message: "OK" });
-                    }
-                });
-        }).catch(err => {
-            console.log(err)
-            res.status(500).send({ message: err });
-        });
-    }
+            });
+    }).catch(err => {
+        console.log(err)
+        res.status(500).send({ message: err });
+    });
+    // }
 
 }
 
 
-function configOneTourForUpdate(data) {
+function configOneTourForUpdate(data, hasTickets = false) {
     console.log(data)
-   let tour = data.tour;
-   console.log(data)
-   const timetableId = mongoose.Types.ObjectId(data.timetableId);
+    let tour = data.tour;
+    console.log(data)
+    const timetableId = mongoose.Types.ObjectId(data.timetableId);
     const companyId = mongoose.Types.ObjectId(data.companyId);
     return new Promise(function(resolve, reject) {
         console.log("Configurando para la empresa ************** " + companyId);
@@ -351,7 +354,9 @@ function configOneTourForUpdate(data) {
             err,
             company
         ) {
+            //FIXME: solo se tiene que cambiar los precios cuando hay tickets.
             let result = _.filter(company.routes, route => {
+                //TODO:  Buscar antes el tour y tomar el id de la ruta de este
                 return route._id == tour.route._id;
             });
             let ruta = result[0];
@@ -382,21 +387,41 @@ function configOneTourForUpdate(data) {
             });
             result.tracks = rutaCustom;
             let companyParse = { name: company.name, adress: company.address, telephone: company.phone, logo: company.logo, domain: company.domain };
-            let tourCustom = {
-                _id: tour._id,
-                id_company: companyId,
-                id_timetable: timetableId,
-                date: tour.date,
-                date_created: moment().format(),
-                shortdate: tour.shortdate,
-                departure: tour.departure,
-                lead: tour.lead,
-                overbooking: tour.overbooking,
-                route: result[0],
-                prices: tour.prices,
-                unity: tour.unity,
-                company: companyParse
-            };
+            let tourCustom = {}
+            if (!hasTickets) {
+                tourCustom = {
+                    _id: tour._id,
+                    id_company: companyId,
+                    id_timetable: timetableId,
+                    date: tour.date,
+                    date_created: moment().format(),
+                    shortdate: tour.shortdate,
+                    departure: tour.departure,
+                    lead: tour.lead,
+                    overbooking: tour.overbooking,
+                    route: result[0],
+                    prices: tour.prices,
+                    unity: tour.unity,
+                    company: companyParse,
+                    driver: tour.driver,
+                };
+            }else{
+                tourCustom = {
+                    _id: tour._id,
+                    id_company: companyId,
+                    id_timetable: timetableId,
+                    date: tour.date,
+                    date_created: moment().format(),
+                    shortdate: tour.shortdate,
+                    departure: tour.departure,
+                    lead: tour.lead,
+                    overbooking: tour.overbooking,
+                    route: result[0],
+                    prices: tour.prices,
+                    unity: tour.unity,
+                    company: companyParse,
+                };                
+            }
             resolve(tourCustom)
         });
     });
