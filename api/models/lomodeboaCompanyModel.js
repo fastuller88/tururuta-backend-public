@@ -28,7 +28,7 @@ CompanySchema = new Schema({
     legal_name: {
         type: String,
     },
-    number_indetification: {
+    number_identification: {
         type: String,
     },
     domain: {

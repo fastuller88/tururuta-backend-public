@@ -28,6 +28,7 @@ var BktSchema = new Schema({
   code: String,
   time_expire: Number,
   date_created: String,
+  date_sale: String,
   id_ticket: Schema.Types.ObjectId,
   ticket_code: String,
   id_booking: String,
