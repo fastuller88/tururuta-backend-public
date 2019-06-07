@@ -142,7 +142,8 @@ exports.searchSchedulesOneDay = function(req, res) {
 
     let filter = [
         { "id_company": company },
-        { "shortdate" : dateSalidaConvert }
+        //FIXME: FILTRAR ENTRE UN RANGO DE FECHAS DE HOY PARA 7 DIAS ATRAS O HACER UN ARRAY DE FECHAS DE SALIDA
+        // { "shortdate" : dateSalidaConvert }
     ];
 
     Tour.find({
