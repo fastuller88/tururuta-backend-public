@@ -347,7 +347,7 @@ exports.findTickets = function(req, res) {
                     });
                 } else {
                     console.log("enviar vacio")
-                    res.send([]);
+                     res.status(200).send({ tickets: [], tour: []});
                 }
             }
         });
