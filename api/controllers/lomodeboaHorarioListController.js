@@ -35,6 +35,8 @@ exports.searchSchedules = function(req, res) {
     const attrDeparture = salida.type == 'city' ? 'county' : 'name';
     const attrArrival = destino.type == 'city' ? 'county' : 'name';
 
+    let dateSalidaConvert = moment(date_salida, "DD-MM-YYYY").format("YYYY-MM-DD")
+
     let filter = []
 
 
@@ -44,6 +46,7 @@ exports.searchSchedules = function(req, res) {
             { "route.tracks.lugar_origen.country": salida.country },
             { "route.tracks.lugar_destino.county": destino.county },
             { "route.tracks.lugar_destino.country": destino.country },
+            { "route.tracks.shortdate": dateSalidaConvert }
         ]
     } else {
         filter = [
@@ -51,7 +54,8 @@ exports.searchSchedules = function(req, res) {
             { "route.tracks.lugar_origen.country": salida.country },
             { "route.tracks.lugar_destino.county": destino.county },
             { "route.tracks.lugar_destino.country": destino.country },
-            { "id_company": company }
+            { "id_company": company },
+            { "route.tracks.shortdate": dateSalidaConvert }
         ]
     }
 
@@ -76,7 +80,7 @@ exports.searchSchedules = function(req, res) {
 
                         track.stops = tour.route.stops;
                         track.time_start = tour.departure;
-        
+
                         track.unity = tour.unity;
                         track.driver = tour.driver;
                         track.sales = { local: 0.00, internet: 0.00, point: 0.00 }
@@ -85,7 +89,6 @@ exports.searchSchedules = function(req, res) {
                         const utcDeparture = track.lugar_origen.timezone.zoneName;
                         const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
                         //console.log("El momento para UTC del origen es " + utcDeparture + "con fecha " + nowDate);
-                        let dateSalidaConvert = moment(date_salida, "DD-MM-YYYY").format("YYYY-MM-DD")
                         if (dateSalidaConvert.toString() == nowDate.toString()) {
                             // console.log("misma fecha")
                             if (isGlobal) {
@@ -143,7 +146,7 @@ exports.searchSchedulesOneDay = function(req, res) {
     let filter = [
         { "id_company": company },
         //FIXME: FILTRAR ENTRE UN RANGO DE FECHAS DE HOY PARA 7 DIAS ATRAS O HACER UN ARRAY DE FECHAS DE SALIDA
-        // { "shortdate" : dateSalidaConvert }
+        { "route.tracks.shortdate": dateSalidaConvert }
     ];
 
     Tour.find({
@@ -171,7 +174,7 @@ exports.searchSchedulesOneDay = function(req, res) {
                         let isSameDay = false;
                         const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
                         //console.log("El momento para UTC del origen es " + utcDeparture + "con fecha " + nowDate);
-                       
+
                         if (dateSalidaConvert.toString() == nowDate.toString()) {
                             // console.log("misma fecha")
                             isSameDay = true;
@@ -217,11 +220,34 @@ exports.findTickets = function(req, res) {
     let shortdate = moment(data.shortdate, "DD-MM-YYYY").isValid() ? moment(data.shortdate, "DD-MM-YYYY").subtract(1, "days").format("YYYY-MM-DD") : '';
     let shortdateF = moment(data.shortdateF, "DD-MM-YYYY").isValid() ? moment(data.shortdateF, "DD-MM-YYYY").add(1, "days").format("YYYY-MM-DD") : '';
     let numberUnity = data.unity;
-    console.log('Intentando recuperar tickets de una empresa entre' + since + ' y ' + until + 'o ' + shortdate + ' y ' + shortdateF);
+    console.log('Intentando recuperar tickets de una empresa entre' + since + ' y ' + until + ' o ' + shortdate + ' y ' + shortdateF);
     //console.log('codeti' + codeTicket);
-    let filter = [
-        { "id_company": companyId }
-    ];
+
+    let filter = []
+    filter.push({ "id_company": companyId })
+
+    if (tourId != "") filter.push({ "_id": mongoose.Types.ObjectId(tourId) })
+    if (since != "" && until != "" & tourId == "") filter.push({ "seats.booking_tracks.date_created": { $gt: since, $lt: until } })
+    if (shortdate != "" && shortdateF != "" & tourId == "") filter.push({ "route.tracks.shortdate": { $gt: shortdate, $lt: shortdateF } })
+    if (trackName != "") filter.push({ "seats.booking_tracks.track": trackName })
+    // if (agentName != "") filter.push({ "seats.booking_tracks.seller.name": agentName })
+    if (numberUnity != "") filter.push({ "unity.number": numberUnity })
+    if (codeTicket != "") filter.push({ "seats.booking_tracks.ticket_code": { $regex: codeTicket + ".*", $options: "i" } })
+    if (passangerName != "") {
+        filter.push({
+            $or: [
+                { "seats.booking_tracks.passanger.name": { $regex: passangerName + ".*", $options: "i" } },
+                { "seats.booking_tracks.passanger.last_name": { $regex: passangerName + ".*", $options: "i" } }
+            ]
+
+        });
+    }
+
+
+
+
+    console.log(filter)
+
     Tour.find({ $and: filter }).populate('seats.booking_tracks.seller', 'name place').populate('id_company', 'name adress logo domain terms_service legal_name number_identification phone')
         .exec(function(err, data) {
             //console.log(data)
@@ -231,6 +257,15 @@ exports.findTickets = function(req, res) {
             } else {
                 let listSeatsBooked = [];
                 if (data.length > 0) {
+                    const tour0 = data[0];
+                    let tourParse = {
+                        date: tour0.date,
+                        shortdate: tour0.shortdate,
+                        departure: tour0.departure,
+                        unity: tour0.unity,
+                        driver: tour0.driver,
+                        route: tour0.route
+                    }
                     _.each(data, (tour) => {
                         _.each(tour.seats, seat => {
                             if (seat.booking_tracks.length > 0) {
@@ -244,9 +279,7 @@ exports.findTickets = function(req, res) {
                                             return track
                                     });
                                     bkt.departure = track[0] ? track[0].departure : '';
-                                    // console.log("----==========--------=========------")
-                                    // console.log(track)
-                                    bkt.shortdate = tour.shortdate;
+                                    bkt.shortdate = track[0] ? track[0].shortdate : '';
                                     bkt.route = tour.route;
                                     let dateBooking = moment(bkt.date_created, "YYYY-MM-DD");
                                     //console.log("fecha booking convertida " + dateBooking);
@@ -302,15 +335,18 @@ exports.findTickets = function(req, res) {
                                     resultado_ordenado = resultado_ordenado.reverse();
 
                                 //console.log(resultado_ordenado);
-                                res.status(200).send(resultado_ordenado);
+
+                                res.status(200).send({ tickets: resultado_ordenado, tour: tourParse });
 
 
                             } else {
-                                res.send([]);
+                                  console.log("enviar solo el tour")
+                                res.status(200).send({ tickets: [], tour: tourParse });
                             }
                         }
                     });
                 } else {
+                    console.log("enviar vacio")
                     res.send([]);
                 }
             }
@@ -985,7 +1021,7 @@ async function payBooking(req, res) {
 
 function reconfigPassengers(passangers, agent) {
     return new Promise(function(resolve, reject) {
-        let pass = _.map(passangers, passanger=>{
+        let pass = _.map(passangers, passanger => {
             passanger.agent = agent
             return passanger;
         });
