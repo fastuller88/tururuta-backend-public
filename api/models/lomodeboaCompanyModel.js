@@ -161,6 +161,7 @@ PlaceSchema = new Schema({
     name: {
         type: String
     },
+    address: String,
     suburb: {
         type: String
     },

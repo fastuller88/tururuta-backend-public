@@ -1,8 +1,8 @@
 var express = require('express');
 var app = express();
 /////////////////////////////////////////////
-process.env.NODE_ENV = 'production';
-//process.env.NODE_ENV = 'dev';
+//process.env.NODE_ENV = 'production';
+process.env.NODE_ENV = 'dev';
 ////////////////////////////////////////////
 var db = require('./db');
 var cors = require('cors');
@@ -31,6 +31,7 @@ require('./api/models/lomodeboaPlacesModel');
 require('./api/models/lomodeboaTimeTableModel');
 require('./api/models/lomodeboaPaymentsModel');
 require('./api/models/lomodeboaClientsModel');
+require('./api/models/lomodeboaOfficesModel');
 
 
 
@@ -70,6 +71,7 @@ var routesTimeTable = require('./api/routes/lomodeboaTimeTableRoutes');
 var routesPayment = require('./api/routes/lomodeboaPaymentRoutes');
 var routesGlobal = require('./api/routes/global/lomodeboaGlobalRoutes');
 var routesClient = require('./api/routes/lomodeboaClientRoutes');
+var routesOffice = require('./api/routes/lomodeboaOfficeRoutes');
 
 
 routesUser(app);
@@ -85,6 +87,7 @@ routesTimeTable(app);
 routesPayment(app);
 routesGlobal(app);
 routesClient(app);
+routesOffice(app);
 
 
 //app.use(authenticate);

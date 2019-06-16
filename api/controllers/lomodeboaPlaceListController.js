@@ -6,6 +6,7 @@ var _ = require('underscore');
 let CompanyPlacesModel = mongoose.model("Company_Places");
 let PlacesModel = mongoose.model("Places_");
 let CompanyModel = mongoose.model("Companies_");
+let User = mongoose.model('Users');
 var frontend = "http://localhost:8080/upload/";
 if (process.env.NODE_ENV === 'production')
     frontend = 'https://tururuta.com/upload/';
@@ -345,6 +346,20 @@ exports.editPlace = async function(req, res) {
                         else console.log(company);
                     }
                 );
+
+                User.updateMany({ company: companyId, "place._id": idPlaceToEdit}, {
+                        $set: {
+                            "place": oriPlace
+                        },
+                    }, 
+                    // {
+                    //     arrayFilters: [{ "place._id": idPlaceToEdit }]
+                    // },
+                    function(err, company) {
+                        if (err) console.log(err);
+                        else console.log(company);
+                    }
+                );                
 
                 CompanyModel.updateMany({ _id: companyId }, {
                         $set: {

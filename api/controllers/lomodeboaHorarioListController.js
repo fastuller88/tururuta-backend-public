@@ -340,14 +340,14 @@ exports.findTickets = function(req, res) {
 
 
                             } else {
-                                  console.log("enviar solo el tour")
+                                console.log("enviar solo el tour")
                                 res.status(200).send({ tickets: [], tour: tourParse });
                             }
                         }
                     });
                 } else {
                     console.log("enviar vacio")
-                     res.status(200).send({ tickets: [], tour: []});
+                    res.status(200).send({ tickets: [], tour: [] });
                 }
             }
         });
@@ -483,6 +483,9 @@ exports.getTicket = function(req, res) {
                         ticketParse[0].shortdate = track[0] ? track[0].shortdate : '';
                         let ticketClon = JSON.parse(JSON.stringify(ticketParse));
                         ticketClon[0].currency = track[0] ? track[0].prices.currency : '';
+                        ticketClon[0].fulltrack = track[0];
+                        ticketClon[0].idTour = data._id;
+                        ticketClon[0].bkt = ticket[0][0];
 
                         console.log(ticketClon[0].currency)
 
@@ -999,12 +1002,14 @@ async function payBooking(req, res) {
     const passangers = data.passangers;
     const paymentData = data.payment;
     const track = data.track;
+    const trackId = data.idTrack;
     const trackCities = data.trackCities;
     const idPayment = new mongoose.Types.ObjectId();
     paymentData.id = idPayment;
     let idBooking = Math.random().toString(36).substr(2, 5);
     console.log("Intentando pagar asientos " + tourId);
     try {
+        let resTrack = await findTrack(tourId, trackId);
         let resCanIPayTicket = await canIPayTicket(data);
         //TODO: SOLICITAR A LA CONTABILIDAD DATOS PARA LA FACTURACION
         let passangersUpdated = await registerPayInBkt(data, idBooking, paymentData)
@@ -1175,7 +1180,7 @@ function canIPayTicket(data) {
     });
 }
 
-//agregar seat al booking en un tour
+//quita seat al booking en un tour
 exports.unBookingSeat = function(req, res) {
     const data = req.body;
     const tourId = mongoose.Types.ObjectId(data.tourId);
@@ -1223,6 +1228,82 @@ exports.changeInTour = function(req, res) {
         res.status(200).send({ message: 'OK', data: tour });
     })
 }
+
+
+//quita seat al booking en un tour
+exports.reBookingSeat = function(req, res) {
+    console.log("******************* funcion para rebooking ****************");
+    const data = req.body;
+    reBooking(data, res);
+}
+
+async function reBooking(data, res) {
+    try {
+        let oldBkt = data.oldBkt;
+        let newBkt = data.newBkt;
+        let isTakeOffed = await takeOffSeatFromTour(oldBkt);
+        let isPut = await putSeatInTour(newBkt);
+        let agent = await getAgent(newBkt.bkt.seller);
+        let passangersReconfg = await reconfigPassengers([newBkt.bkt.passanger], agent);        
+        res.status(200).send({ message: "OK", passanger: passangersReconfg });
+
+    } catch (err) {
+        console.log(err);
+        res.status(500).send({ message: err });
+    }
+
+}
+
+
+function takeOffSeatFromTour(oldBkt) {
+    const tourId = mongoose.Types.ObjectId(oldBkt.tourId);
+    const idBookingTrack = mongoose.Types.ObjectId(oldBkt.bkt._id);
+    console.log("*********** Intentando quitar asiento con id de bkt: " + idBookingTrack);
+    return new Promise(function(resolve, reject) {
+        Tour.updateOne({ _id: tourId, "seats.booking_tracks._id": idBookingTrack }, { $pull: { "seats.$.booking_tracks": { "_id": idBookingTrack } } },
+            (err, tour) => {
+                if (err) {
+                    console.log(err);
+                    reject(err)
+                } else {
+                    console.log(tour);
+                    resolve(true);
+                }
+            }
+        );
+    });
+}
+
+function putSeatInTour(newBkt) {
+    const track = newBkt.bkt.name;
+    const tourId = mongoose.Types.ObjectId(newBkt.tourId);
+    const ticketId = mongoose.Types.ObjectId(newBkt.idTicket);
+    console.log("*********** Intentando poner asiento con id_ticket : " + ticketId + " en tour: " + tourId);
+    return new Promise(function(resolve, reject) {
+        Tour.updateOne({ _id: tourId }, {
+                $set: {
+                    "seats.$[].booking_tracks.$[bkt]": newBkt.bkt,
+                }
+            }, {
+                arrayFilters: [
+                    { "bkt.id_ticket": ticketId}
+                ]
+            },
+            (err, tour) => {
+                if (err) {
+                    console.log(err);
+                    reject(err);
+                } else {
+                    console.log(tour);
+                    resolve(true);
+                }
+            }
+        );
+    });
+}
+
+
+
 
 
 function notifyChangesInTour() {

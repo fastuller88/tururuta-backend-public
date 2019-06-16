@@ -159,7 +159,8 @@ exports.verificar_usuario = function(req, res) {
                                         userEmail: user.email,
                                         domain: company.domain,
                                         private: company.private,
-                                        role: user.role
+                                        role: user.role,
+                                        office: user.place ? user.place.nameStation : ''
                                     })
                                 else
                                      res.status(500).send({ message: 'No se encuentra la empresa' })
@@ -209,7 +210,8 @@ exports.getUserByToken = function(req, res) {
                         logo: user.company.logo,
                         domain: user.company.domain,
                         private: user.company.private,
-                        role: user.role
+                        role: user.role,
+                        office: user.place ? user.place.nameStation : ''
                     }
                     //console.log(data)
                     res.status(200).send({ data });

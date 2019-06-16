@@ -15,6 +15,7 @@ var PlacesSchema = new Schema({
   countryCode: {
     type: String,
   },  
+  address: String,
   county: {
     type: String,
   },

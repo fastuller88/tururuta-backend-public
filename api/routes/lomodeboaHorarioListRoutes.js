@@ -58,4 +58,9 @@ module.exports = function(app) {
     app.route('/lomodeboa/admin/tickets/cancel')
         .post(middleware.ensureAuthenticated(roles.admin, roles.agent), lomodeboaHorarioListControllers.cancelTicket);
 
+    // rebooking
+    app
+        .route("/lomodeboa/admin/seat/rebooking")
+        .post(middleware.ensureAuthenticated(roles.admin, roles.agent), lomodeboaHorarioListControllers.reBookingSeat);        
+
 };

@@ -44,7 +44,7 @@ module.exports = function(app) {
     //eliminar una unidad de transporte
     app
         .route("/lomodeboa/admin/driver/delete")
-        .post(middleware.ensureAuthenticated(roles.admin), lomodeboaAdminController.deleteDriver);        
+        .post(middleware.ensureAuthenticated(roles.admin), lomodeboaAdminController.deleteDriver);
 
 
     //agregar un nueva unidad de tranporte a la compania
@@ -94,5 +94,11 @@ module.exports = function(app) {
     app
         .route("/lomodeboa/admin/find/route/:id/:route")
         .get(middleware.ensureAuthenticated(roles.admin, roles.agent), lomodeboaAdminController.findRoute);
+    ////////////////////////////////////////////////////////////        
+
+
+
+
+
 
 };
