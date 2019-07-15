@@ -89,7 +89,7 @@ exports.list_all_places_for_company_add_city = function(req, res) {
         //console.log(companyPlaces)
         if (err) res.send(err);
         else if (companyPlaces) {
-             let places = companyPlaces.places;
+            let places = companyPlaces.places;
             _.each(places, place => {
                 const placeCity = changeTypePlace(place);
                 if (placeCity.name) places.push(placeCity)
@@ -251,6 +251,7 @@ exports.save_new_place = function(req, res) {
             .send({ message: "No se ha registrado ningún place" });
 };
 
+
 exports.deletePlace = function(req, res) {
     console.log("*********** intentando eliminar lugar **************");
     const place = req.body.place;
@@ -320,62 +321,72 @@ exports.editPlace = async function(req, res) {
                 idPlaceToEdit = String(idPlaceToEdit);
                 idPlaceToEdit = idPlaceToEdit.trim();
                 oriPlace._id = idPlaceToEdit;
-
-                CompanyModel.updateMany({ _id: companyId }, {
-                        $set: {
-                            "routes.$[].tracks.$[track].lugar_origen": oriPlace
-                        }
-                    }, {
-                        arrayFilters: [{ "track.lugar_origen._id": idPlaceToEdit }]
-                    },
-                    function(err, company) {
-                        if (err) console.log(err);
-                        else console.log(company);
-                    }
-                );
-
-                CompanyModel.updateMany({ _id: companyId }, {
-                        $set: {
-                            "routes.$[].tracks.$[track].lugar_destino": oriPlace
-                        }
-                    }, {
-                        arrayFilters: [{ "track.lugar_destino._id": idPlaceToEdit }]
-                    },
-                    function(err, company) {
-                        if (err) console.log(err);
-                        else console.log(company);
-                    }
-                );
-
-                User.updateMany({ company: companyId, "place._id": idPlaceToEdit}, {
-                        $set: {
-                            "place": oriPlace
+                //actualizar matriz y locales
+                if (oriPlace.type == 'shop') {
+                    User.updateMany({ company: companyId, "place._id": idPlaceToEdit }, {
+                            $set: {
+                                "place": oriPlace
+                            },
                         },
-                    }, 
-                    // {
-                    //     arrayFilters: [{ "place._id": idPlaceToEdit }]
-                    // },
-                    function(err, company) {
-                        if (err) console.log(err);
-                        else console.log(company);
-                    }
-                );                
+                        // {
+                        //     arrayFilters: [{ "place._id": idPlaceToEdit }]
+                        // },
+                        function(err, company) {
+                            if (err) console.log(err);
+                            else {
+                                console.log("Usuarios actualizados")
+                                console.log(company);
+                                res.status(200).send({ message: "Place edited", data: oriPlace });
+                            }
+                        }
+                    );
 
-                CompanyModel.updateMany({ _id: companyId }, {
-                        $set: {
-                            "routes.$[].stops.$[stop]": oriPlace
+                } else {
+                    CompanyModel.updateMany({ _id: companyId }, {
+                            $set: {
+                                "routes.$[].tracks.$[track].lugar_origen": oriPlace
+                            }
+                        }, {
+                            arrayFilters: [{ "track.lugar_origen._id": idPlaceToEdit }]
+                        },
+                        function(err, company) {
+                            if (err) console.log(err);
+                            else console.log(company);
                         }
-                    }, {
-                        arrayFilters: [{ "stop._id": idPlaceToEdit }]
-                    },
-                    function(err, company) {
-                        if (err) console.log(err);
-                        else {
-                            console.log(company);
-                            res.status(200).send({ message: "Place edited", data: oriPlace });
+                    );
+
+                    CompanyModel.updateMany({ _id: companyId }, {
+                            $set: {
+                                "routes.$[].tracks.$[track].lugar_destino": oriPlace
+                            }
+                        }, {
+                            arrayFilters: [{ "track.lugar_destino._id": idPlaceToEdit }]
+                        },
+                        function(err, company) {
+                            if (err) console.log(err);
+                            else console.log(company);
                         }
-                    }
-                );
+                    );
+
+                    CompanyModel.updateMany({ _id: companyId }, {
+                            $set: {
+                                "routes.$[].stops.$[stop]": oriPlace
+                            }
+                        }, {
+                            arrayFilters: [{ "stop._id": idPlaceToEdit }]
+                        },
+                        function(err, company) {
+                            if (err) console.log(err);
+                            else {
+                                console.log(company);
+                                res.status(200).send({ message: "Place edited", data: oriPlace });
+                            }
+                        }
+                    );
+
+                }
+
+
             }
         }
     );

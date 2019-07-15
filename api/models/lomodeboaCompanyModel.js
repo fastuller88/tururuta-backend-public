@@ -81,6 +81,15 @@ CompanySchema = new Schema({
         default: Date.now
     },
     payout: [],
+    accounting: {
+        method: { type: Schema.Types.ObjectId, ref: 'Accounting_Methods' },
+        name: String,
+        credentials: [],
+        connection: {
+            type: Boolean,
+            default: false
+        }
+    },
     routes: [RouteSchema],
     transports: [TransportSchema],
     drivers: [DriverSchema],
@@ -170,7 +179,8 @@ PlaceSchema = new Schema({
     },
     value: {
         type: String
-    }
+    },
+    accounting: {}
 });
 
 RouteSchema = new Schema({

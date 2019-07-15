@@ -24,6 +24,7 @@ Horario = require('./api/models/lomodeboaCompanieModel');
 Booking = require('./api/models/lomodeboaBookingModel');
 VirtualTransport = require('./api/models/lomodeboaVirtualTransportModel');
 Holiday = require('./api/models/lomodeboaHolidayModel');
+// AccountingMethods = require('./api/models/lomodeboaAccountingMethodsModel');
 
 require('./api/models/lomodeboaCompanyModel');
 require('./api/models/lomodeboaCompanyPlacesModel');
@@ -32,6 +33,7 @@ require('./api/models/lomodeboaTimeTableModel');
 require('./api/models/lomodeboaPaymentsModel');
 require('./api/models/lomodeboaClientsModel');
 require('./api/models/lomodeboaOfficesModel');
+require('./api/models/lomodeboaAccountingMethodsModel');
 
 
 
@@ -72,7 +74,8 @@ var routesPayment = require('./api/routes/lomodeboaPaymentRoutes');
 var routesGlobal = require('./api/routes/global/lomodeboaGlobalRoutes');
 var routesClient = require('./api/routes/lomodeboaClientRoutes');
 var routesOffice = require('./api/routes/lomodeboaOfficeRoutes');
-
+var routesSettings = require('./api/routes/admin/lomodeboaSettingsRoutes');
+var routesShipment = require('./api/routes/lomodeboaShipmentRoutes');
 
 routesUser(app);
 routesMain(app);
@@ -88,6 +91,8 @@ routesPayment(app);
 routesGlobal(app);
 routesClient(app);
 routesOffice(app);
+routesSettings(app);
+routesShipment(app);
 
 
 //app.use(authenticate);

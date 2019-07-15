@@ -89,7 +89,8 @@ exports.updateRoute = function(req, res) {
 
 exports.findCompany = function(req, res) {
     const companyId = req.params.id;
-    CompanyModel.findOne({ _id: companyId }, (err, company) => {
+
+    CompanyModel.findOne({ _id: companyId }).populate('accounting.method', 'country name backward forward').exec(function(err, company){
         if (err) res.status(500).send({ message: "Error: ${err}" });
         else {
             res.status(200).send({ message: "OK", company: company });
@@ -632,7 +633,7 @@ exports.findRoute = function(req, res) {
                 { "routes._id": mongoose.Types.ObjectId(routeName) },
 
             ]
-        },
+        }).populate("accounting.method", "backward fordward").exec(
         function(err, company) {
             if (err) {
                 console.log(err);
@@ -642,8 +643,10 @@ exports.findRoute = function(req, res) {
                     let result = _.filter(company.routes, route => {
                         return route._id == routeName;
                     });
+                    // console.log(company)
                     let routeParse = JSON.parse( JSON.stringify( result ) );
                     routeParse[0].currency = company.currencies[0];
+                    routeParse[0].accounting = company.accounting;
                     res.status(200).send({ message: "OK", data: routeParse });
                 } else {
                     res.status(500).send({ message: "Ruta no enonctrada", data: [] });

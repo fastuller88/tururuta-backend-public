@@ -40,19 +40,7 @@ var BktSchema = new Schema({
   route: {},
   unity:{},
   driver:{},
-  passanger: {
-    // name: String,
-    // last_name: String,
-    // email: String,
-    // type: String,
-    // number: Number,
-    // country: String,
-    // identity_type: String,
-    // identity_number: String,
-    // type_passanger:String,
-    // id_ticket: String,
-    // value:String
-  },
+  passanger: {},
   payments:[PaymentSchema]
 });
 
@@ -62,6 +50,22 @@ var SeatSchema = new Schema({
   number: Number,
   booking_tracks: [BktSchema]
 });
+
+var ShipmentSchema = new Schema({
+  _id: Schema.Types.ObjectId,
+  track: {},
+  is_local_sale: Boolean,
+  is_payment: Boolean,
+  status: String,
+  date_created: String,
+  // id_ticket: Schema.Types.ObjectId,
+  ticket_code: String,
+  seller: {type: Schema.Types.ObjectId, ref: 'Users'},
+  whosend: {},
+  whoreceive: {},
+  payments:[PaymentSchema]
+});
+
 
 
 
@@ -84,7 +88,8 @@ var TourSchema = new Schema({
   //amount_seats_booking: Number,
   seats:[SeatSchema],
   date_created: String,
-  company: {}
+  company: {},
+  shipments: [ShipmentSchema]
 });
 
 

@@ -1,17 +1,17 @@
 "use strict";
-var uuid = require("uuid");
 var mongoose = require("mongoose");
-var _ = require("underscore");
-let pathImageLogo = "";
-//const pathImageLogo = 'D:/ProjectsWeb/ext/bus/ProjectsWebextbus/static/img/upload/'
-//const pathImageLogo = '/Users/terra/lomodeboa/frontend/upload'
+const AccountingMethods = mongoose.model("Accounting_Methods");
 
-if (process.env.NODE_ENV === "production") {
-    pathImageLogo = "/usr/local/nginx/html/buscarfly.com/img/upload/";
-} else {
-    //pathImageLogo = "D:/ProjectsWeb/ext/bus/ProjectsWebextbus/upload/"
-    pathImageLogo = "/Users/terra/lomodeboa/frontend/upload/";
-}
 
-let CompanyModel = mongoose.model("Companies_");
+exports.getAccountingMethodsByCountry = function(req, res) {
+    console.log("Intentando obtener metodos de contabilidad");
+    const country = req.params.country
+    AccountingMethods.find({country: country},
+        function(err, accountingMethods) {
+            if (err)
+                res.status(500).send({message:err})
+            else
+                res.status(200).send(accountingMethods)
+        });
 
+};

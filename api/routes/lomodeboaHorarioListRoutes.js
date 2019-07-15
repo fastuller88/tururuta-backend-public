@@ -61,6 +61,11 @@ module.exports = function(app) {
     // rebooking
     app
         .route("/lomodeboa/admin/seat/rebooking")
-        .post(middleware.ensureAuthenticated(roles.admin, roles.agent), lomodeboaHorarioListControllers.reBookingSeat);        
+        .post(middleware.ensureAuthenticated(roles.admin, roles.agent), lomodeboaHorarioListControllers.reBookingSeat);  
+
+    //obtener informacion del tack de un tour
+    app
+        .route("/lomodeboa/admin/tour/infotrack/:idTour/:tramo/:global")
+        .get(middleware.ensureAuthenticated(roles.admin, roles.agent), lomodeboaHorarioListControllers.getTrackInfoFromTour);              
 
 };

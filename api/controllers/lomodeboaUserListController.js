@@ -160,7 +160,8 @@ exports.verificar_usuario = function(req, res) {
                                         domain: company.domain,
                                         private: company.private,
                                         role: user.role,
-                                        office: user.place ? user.place.nameStation : ''
+                                        office: user.place ? {office: user.place.nameStation, county:  user.place.county} : '',
+                                        accounting: company.accounting ? company.accounting.connection : false
                                     })
                                 else
                                      res.status(500).send({ message: 'No se encuentra la empresa' })
@@ -194,13 +195,14 @@ exports.getUserByToken = function(req, res) {
     console.log("recuperando usuario por token")
     var query = { token: req.params.token, status: "enable" };
 
-    Usuario.findOne(query).populate('company', 'name domain logo private')
+    Usuario.findOne(query).populate('company', 'name domain logo private accounting')
         .exec(function(err, user) {
             if (err)
                 res.status(500).send({ message: err });
             else {
                 if (user) {
                     console.log("++++ usuario encontrado con este token")
+                    console.log(user.accounting)
                     let data = {
                         idToken: user.token,
                         localId: user._id,
@@ -211,7 +213,8 @@ exports.getUserByToken = function(req, res) {
                         domain: user.company.domain,
                         private: user.company.private,
                         role: user.role,
-                        office: user.place ? user.place.nameStation : ''
+                        office: user.place ? {office: user.place.nameStation, county:  user.place.county}: '',
+                        accounting: user.company.accounting ? user.company.accounting.connection : false
                     }
                     //console.log(data)
                     res.status(200).send({ data });

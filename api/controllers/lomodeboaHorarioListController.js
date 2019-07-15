@@ -602,6 +602,7 @@ exports.bookingSeat = function(req, res) {
     const seat = data.seat;
     seat.booking_tracks[0].time_expire = moment().add(config.MINUTES_ALLOW_FINISH_BOOKING, 'minutes').unix();
     //const utcDeparture = track.lugar_origen.timezone.zoneName; // Tomar dinámicamente la zona horaria
+    //TODO: TOMAR LA ZONA HORARIA DINAMICAMENTE DESDE LA COMPANY
     const utcDeparture = 'America/Guayaquil';
     const nowDate = moment().tz(utcDeparture).format();
     seat.booking_tracks[0].date_created = nowDate;
@@ -707,6 +708,22 @@ var chekSeatAviability = function(tourId, number, tramo) {
     });
 };
 
+
+//recueprar asientos disponibles para un tramo
+exports.getTrackInfoFromTour = function(req, res) {
+    const tourId = req.params.idTour;
+    const tramo = req.params.tramo;
+    const userId = req.params.idUser;
+    const isGlobal = req.params.global == "true" ? true : false;
+    console.log("+++++++++++++++++++" + isGlobal + "/////////////////////////4/////////////////////////////////////////////")
+    console.log("Recuperando infotrack de" + tourId + " para el tramo " + tramo);
+    findTrack(tourId, tramo, isGlobal).then(function(track) {
+            res.status(200).send({ tramo: track.tramo_extendido, track: track, tramo_cities: track.tramo })
+        },
+        function(err) {
+            res.status(500).send({ err: err })
+        });
+}
 
 
 //recueprar asientos disponibles para un tramo
@@ -1244,7 +1261,7 @@ async function reBooking(data, res) {
         let isTakeOffed = await takeOffSeatFromTour(oldBkt);
         let isPut = await putSeatInTour(newBkt);
         let agent = await getAgent(newBkt.bkt.seller);
-        let passangersReconfg = await reconfigPassengers([newBkt.bkt.passanger], agent);        
+        let passangersReconfg = await reconfigPassengers([newBkt.bkt.passanger], agent);
         res.status(200).send({ message: "OK", passanger: passangersReconfg });
 
     } catch (err) {
@@ -1286,7 +1303,7 @@ function putSeatInTour(newBkt) {
                 }
             }, {
                 arrayFilters: [
-                    { "bkt.id_ticket": ticketId}
+                    { "bkt.id_ticket": ticketId }
                 ]
             },
             (err, tour) => {

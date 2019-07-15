@@ -53,4 +53,21 @@ module.exports = function(app) {
   app
     .route("/lomodeboa/places/delete")
     .post(middleware.ensureAuthenticated(roles.admin), lomodeboaPlaceListControllers.deletePlace);
+
+ // ************************************** OFICINAS ************************************************
+
+  //ingresar un lugar en lugares companus
+  // app
+  //   .route("/lomodeboa/offices/new")
+  //   .post(middleware.ensureAuthenticated(roles.admin), lomodeboaPlaceListControllers.newOffice);
+
+  // //editar un lugar
+  // app
+  //   .route("/lomodeboa/offices/edit")
+  //   .post(middleware.ensureAuthenticated(roles.admin), lomodeboaPlaceListControllers.editOffice);
+
+  // //eliminar un lugar
+  // app
+  //   .route("/lomodeboa/offices/delete")
+  //   .post(middleware.ensureAuthenticated(roles.admin), lomodeboaPlaceListControllers.deleteOffice);
 };
