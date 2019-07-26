@@ -3,12 +3,13 @@
 const jwt = require('jwt-simple')
 const moment = require('moment')
 const config = require('../../config')
+var dias_expiracion = 1095;
 
 function createToken (user) {
 	const payload = {
 		sub: user._id,
 		iat: moment().unix(),
-		exp: moment().add(14, 'days').unix(),
+		exp: moment().add(dias_expiracion, 'days').unix(),
 	}
 	return jwt.encode(payload, config.SECRET_TOKEN)
 }
