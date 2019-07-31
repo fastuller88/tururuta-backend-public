@@ -71,10 +71,10 @@ exports.searchSchedules = function(req, res) {
                 console.log("Numero de empresas resultado :" + len)
                 let tracks = [];
                 _.each(data, (tour) => {
-                    // console.log(tour)
+                    let logo = frontend + tour.company.logo;
                     tour.company = {}
                     tour.company = tour.id_company;
-                    tour.company.logo = frontend + tour.company.logo;
+                    tour.company.logo = logo;
                     console.log(tour.company)
                     let amountSeatsUnity = tour.unity ? getAoumntSeatsUnity(tour.unity.seats) : 0;
                     _.each(tour.route.tracks, trk => {
