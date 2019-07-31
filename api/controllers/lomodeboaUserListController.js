@@ -346,6 +346,7 @@ function createCompanie(data, idUser, comp) {
             "email": data.email,
             "phone": data.telefono,
             "web": "",
+            "web_shop" : "",
             "logo": "",
             "timetables": [{
                 _id: mongoose.Types.ObjectId(),

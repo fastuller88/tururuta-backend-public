@@ -70,6 +70,9 @@ var CompanieSchema = new Schema({
   web: {
     type: String,
   },
+  web_shop: {
+    type: String,
+  },
   trayecto: TrayectoSchema
 
 });

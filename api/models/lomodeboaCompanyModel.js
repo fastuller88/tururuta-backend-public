@@ -60,6 +60,9 @@ CompanySchema = new Schema({
     web: {
         type: String,
     },
+    web_shop: {
+        type: String,
+    },    
     logo: String,
     status: {
         type: String,
