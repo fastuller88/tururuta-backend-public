@@ -40,14 +40,18 @@ exports.getNextToursAllCompanies = function(req, res) {
     let resultado_horarios = [];
     let horaSalida = "00:00"
 
+    //TODO: CAMBIAR POR UTC DINAMICO DE LA EMPRESA
+    const utcDeparture = 'America/Guayaquil';
+    const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
+    let filter = {"shortdate": nowDate}
 
-    Tour.find({},
+    Tour.find(filter,
         function(err, data) {
             if (err) {
                 res.status(500).send({ message: 'Error al buscar horarios: ${err}' })
             } else {
                 let len = data.length;
-                console.log("Numero de empresas resultado :" + len)
+                console.log("Numero de tours resultado :" + len)
                 let tracks = [];
                 _.each(data, (tour) => {
                     tour.company.logo = frontend + tour.company.logo;
