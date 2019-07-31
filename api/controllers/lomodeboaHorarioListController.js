@@ -72,6 +72,7 @@ exports.searchSchedules = function(req, res) {
                 let tracks = [];
                 _.each(data, (tour) => {
                     // console.log(tour)
+                    tour.company = {}
                     tour.company = tour.id_company;
                     tour.company.logo = frontend + tour.company.logo;
                     console.log(tour.company)
