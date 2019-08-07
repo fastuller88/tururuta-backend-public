@@ -71,7 +71,8 @@ exports.searchSchedules = function(req, res) {
                 console.log("Numero de empresas resultado :" + len)
                 let tracks = [];
                 _.each(data, (tour) => {
-                    let logo = frontend + tour.id_company.logo;
+                    let logo = ""
+                    logo = frontend + tour.id_company.logo;
                     tour.company = {}
                     tour.company = tour.id_company;
                     tour.company.logo = logo;
