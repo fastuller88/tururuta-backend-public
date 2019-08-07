@@ -54,7 +54,7 @@ exports.getNextToursAllCompanies = function(req, res) {
             console.log("Numero de tours resultado :" + len)
             let tracks = [];
             _.each(data, (tour) => {
-                tour.company.logo = frontend + tour.company.logo;
+                // tour.company.logo = frontend + tour.company.logo;
                 // let amountSeatsUnity = tour.unity ? getAoumntSeatsUnity(tour.unity.seats) : 0;
                 _.each(tour.route.tracks, trk => {
                     let track = JSON.parse(JSON.stringify(trk));
@@ -62,6 +62,7 @@ exports.getNextToursAllCompanies = function(req, res) {
                     track.company = {}
                     track.company = tour.id_company;
                     track.company.logo = logo;
+                    console.log(track.company)
                     // track.company = tour.company;
                     track.idTour = tour._id;
                     const isActiveSaleInternet = trk.prices.types[1].active;
