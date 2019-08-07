@@ -73,10 +73,11 @@ exports.searchSchedules = function(req, res) {
                 _.each(data, (tour) => {
                     let logo = ""
                     logo = frontend + tour.id_company.logo;
+                    console.log(logo)
                     tour.company = {}
                     tour.company = tour.id_company;
                     tour.company.logo = logo;
-                    console.log(tour.company)
+                    // console.log(tour.company)
                     let amountSeatsUnity = tour.unity ? getAoumntSeatsUnity(tour.unity.seats) : 0;
                     _.each(tour.route.tracks, trk => {
                         let track = JSON.parse(JSON.stringify(trk));
