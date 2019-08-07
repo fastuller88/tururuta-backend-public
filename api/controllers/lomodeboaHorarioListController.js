@@ -61,78 +61,72 @@ exports.searchSchedules = function(req, res) {
 
 
     Tour.find({
-        $and: filter
-    }).populate('id_company', 'name domain logo private name address web_shop web').
-    exec(function(err, data) {
-        if (err) {
-            res.status(500).send({ message: 'Error al crear buscar horarios: ${err}' })
-        } else {
-            let len = data.length;
-            console.log("Numero de empresas resultado :" + len)
-            let tracks = [];
-            _.each(data, (tour) => {
-                // console.log(tour.company)
-                let amountSeatsUnity = tour.unity ? getAoumntSeatsUnity(tour.unity.seats) : 0;
-                _.each(tour.route.tracks, trk => {
-                    let logo = ""
-                    logo = frontend + tour.id_company.logo;
-                    console.log(logo)
-                    tour.company = {}
-                    tour.company = tour.id_company;
-                    tour.company.logo = logo;
-                    let track = JSON.parse(JSON.stringify(trk));
-                    track.company = tour.company;
-                    track.idTour = tour._id;
+            $and: filter
+        }).populate('id_company', 'name domain logo private name address web_shop web').
+        exec(function (err, data) {
+            if (err) {
+                res.status(500).send({ message: 'Error al crear buscar horarios: ${err}' })
+            } else {
+                let len = data.length;
+                console.log("Numero de empresas resultado :" + len)
+                let tracks = [];
+                _.each(data, (tour) => {
+                    let comp = JSON.parse(JSON.stringify(tour.id_company));
+                    let logo = frontend + comp.logo;
+                    comp.logo = logo;
+                    let amountSeatsUnity = tour.unity ? getAoumntSeatsUnity(tour.unity.seats) : 0;
+                    _.each(tour.route.tracks, trk => {
+                        let track = JSON.parse(JSON.stringify(trk));
+                        track.company = comp;
+                        track.idTour = tour._id;
+                        track.stops = tour.route.stops;
+                        track.time_start = tour.departure;
+                        track.unity = tour.unity;
+                        track.driver = tour.driver;
+                        track.sales = { local: 0.00, internet: 0.00, point: 0.00 }
+                        track.id_company = tour.id_company;
+                        const utcDeparture = track.lugar_origen.timezone.zoneName;
+                        const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
+                        //console.log("El momento para UTC del origen es " + utcDeparture + "con fecha " + nowDate);
+                        if (dateSalidaConvert.toString() == nowDate.toString()) {
+                            // console.log("misma fecha")
+                            if (isGlobal) {
+                                let lead = tour.lead;
+                                horaSalida = moment().add(lead, "m");
+                                horaSalida = moment(horaSalida).tz(utcDeparture).format('HH:mm').toString();
 
-                    track.stops = tour.route.stops;
-                    track.time_start = tour.departure;
-
-                    track.unity = tour.unity;
-                    track.driver = tour.driver;
-                    track.sales = { local: 0.00, internet: 0.00, point: 0.00 }
-                    track.id_company = tour.id_company;
-                    const utcDeparture = track.lugar_origen.timezone.zoneName;
-                    const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
-                    //console.log("El momento para UTC del origen es " + utcDeparture + "con fecha " + nowDate);
-                    if (dateSalidaConvert.toString() == nowDate.toString()) {
-                        // console.log("misma fecha")
-                        if (isGlobal) {
-                            let lead = tour.lead;
-                            horaSalida = moment().add(lead, "m");
-                            horaSalida = moment(horaSalida).tz(utcDeparture).format('HH:mm').toString();
-
-                        } else {
-                            horaSalida = moment().add(tiempoHoraAntesSalida, "h");
-                            horaSalida = moment(horaSalida).tz(utcDeparture).format('HH:mm').toString();
+                            } else {
+                                horaSalida = moment().add(tiempoHoraAntesSalida, "h");
+                                horaSalida = moment(horaSalida).tz(utcDeparture).format('HH:mm').toString();
+                            }
                         }
-                    }
-                    console.log(track.isbooking, track.shortdate, dateSalidaConvert, track.departure, horaSalida)
+                        console.log(track.isbooking, track.shortdate, dateSalidaConvert, track.departure, horaSalida)
 
-                    if (track.isbooking && track.shortdate == dateSalidaConvert && track.departure >= horaSalida) {
-                        track.amount_seats_booking = getAmoutSeatsAviablesInTour(track.tramo_extendido, tour.seats);
-                        track.amount_seats_unity = amountSeatsUnity;
-                        tracks.push(track);
-                    }
+                        if (track.isbooking && track.shortdate == dateSalidaConvert && track.departure >= horaSalida) {
+                            track.amount_seats_booking = getAmoutSeatsAviablesInTour(track.tramo_extendido, tour.seats);
+                            track.amount_seats_unity = amountSeatsUnity;
+                            tracks.push(track);
+                        }
+                    });
                 });
-            });
 
 
-            console.log(attrArrival)
-            let result = _.filter(tracks, track => {
-                return track.lugar_origen[attrDeparture] == salida.name && track.lugar_destino[attrArrival] == destino.name
-            });
+                console.log(attrArrival)
+                let result = _.filter(tracks, track => {
+                    return track.lugar_origen[attrDeparture] == salida.name && track.lugar_destino[attrArrival] == destino.name
+                });
 
-            let resultado_ordenado = sortByKey(result, 'departure')
-            //console.log(resultado_ordenado);
-            res.send(resultado_ordenado)
+                let resultado_ordenado = sortByKey(result, 'departure')
+                //console.log(resultado_ordenado);
+                res.send(resultado_ordenado)
 
 
-            //rutaMasCorta(peticion_lorigen, peticion_ldestino)
-            //let resultado_ordenado = sortByKey(resultado, 'hora_salida')
-            //res.send(resultado_ordenado)
+                //rutaMasCorta(peticion_lorigen, peticion_ldestino)
+                //let resultado_ordenado = sortByKey(resultado, 'hora_salida')
+                //res.send(resultado_ordenado)
 
-        }
-    });
+            }
+        });
 };
 
 
