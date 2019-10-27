@@ -62,7 +62,7 @@ exports.searchSchedules = function(req, res) {
 
     Tour.find({
             $and: filter
-        }).populate('id_company', 'name domain logo private name address web_shop web').
+        }).populate('id_company', 'name domain logo private name address web_shop web type').
         exec(function (err, data) {
             if (err) {
                 res.status(500).send({ message: 'Error al crear buscar horarios: ${err}' })
@@ -85,6 +85,9 @@ exports.searchSchedules = function(req, res) {
                         track.driver = tour.driver;
                         track.sales = { local: 0.00, internet: 0.00, point: 0.00 }
                         track.id_company = tour.id_company;
+                        track.type = track.id_company.type == undefined ? 'bus' : track.id_company.type 
+                        console.log("------------")
+                        console.log(track.type)
                         const utcDeparture = track.lugar_origen.timezone.zoneName;
                         const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
                         //console.log("El momento para UTC del origen es " + utcDeparture + "con fecha " + nowDate);
@@ -111,7 +114,7 @@ exports.searchSchedules = function(req, res) {
                 });
 
 
-                console.log(attrArrival)
+                // console.log(attrArrival)
                 let result = _.filter(tracks, track => {
                     return track.lugar_origen[attrDeparture] == salida.name && track.lugar_destino[attrArrival] == destino.name
                 });

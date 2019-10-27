@@ -25,6 +25,9 @@ CompanySchema = new Schema({
     name: {
         type: String,
     },
+    type: {
+        type: String,
+    },    
     legal_name: {
         type: String,
     },
