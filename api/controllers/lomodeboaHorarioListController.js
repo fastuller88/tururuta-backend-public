@@ -85,7 +85,7 @@ exports.searchSchedules = function(req, res) {
                         track.driver = tour.driver;
                         track.sales = { local: 0.00, internet: 0.00, point: 0.00 }
                         track.id_company = tour.id_company;
-                        track.type = track.id_company.type == undefined ? 'bus' : track.id_company.type 
+                        track.company.type = track.id_company.type == undefined ? 'bus' : track.id_company.type 
                         console.log("------------")
                         console.log(track.type)
                         const utcDeparture = track.lugar_origen.timezone.zoneName;
@@ -106,6 +106,7 @@ exports.searchSchedules = function(req, res) {
                         console.log(track.isbooking, track.shortdate, dateSalidaConvert, track.departure, horaSalida)
 
                         if (track.isbooking && track.shortdate == dateSalidaConvert && track.departure >= horaSalida) {
+                            //TODO: CUANDO ES REDIRECCIONABLE NO CALCULAR LOS ASIENTOS
                             track.amount_seats_booking = getAmoutSeatsAviablesInTour(track.tramo_extendido, tour.seats);
                             track.amount_seats_unity = amountSeatsUnity;
                             tracks.push(track);
