@@ -16,6 +16,24 @@ var frontend = config.URLWEB;
 var clientController = require('../controllers/lomodeboaClientController');
 
 
+
+function changeDateToDayDecember2019(date, who){
+    if(!who){
+        console.log("changeDateToDayDecember2019 date:" + date)
+        let day = moment(date, "YYYY-MM-DD").day()
+        console.log(day)
+        let pastDay = 8 + day
+        pastDay = pastDay < 10 ? "0"+pastDay : pastDay
+        let pastDate = "2019-12-" + pastDay
+        console.log("reconfigurando fecha en el pasado " + pastDate)
+        return pastDate
+    }else{
+        return date
+    }
+
+
+}
+
 exports.searchSchedules = function(req, res) {
     console.log('Intentando recuperar horarios');
     const data = req.body;
@@ -32,10 +50,14 @@ exports.searchSchedules = function(req, res) {
     let horaSalida = "00:00"
 
 
+
+
     const attrDeparture = salida.type == 'city' ? 'county' : 'name';
     const attrArrival = destino.type == 'city' ? 'county' : 'name';
 
     let dateSalidaConvert = moment(date_salida, "DD-MM-YYYY").format("YYYY-MM-DD")
+
+    dateSalidaConvert = changeDateToDayDecember2019(dateSalidaConvert, null)
 
     let filter = []
 
@@ -62,7 +84,7 @@ exports.searchSchedules = function(req, res) {
 
     Tour.find({
             $and: filter
-        }).populate('id_company', 'name domain logo private name address web_shop web type').
+        }).populate('id_company', 'name domain logo private name address web_shop web type who').
         exec(function (err, data) {
             if (err) {
                 res.status(500).send({ message: 'Error al crear buscar horarios: ${err}' })
@@ -89,7 +111,8 @@ exports.searchSchedules = function(req, res) {
                         console.log("------------")
                         console.log(track.type)
                         const utcDeparture = track.lugar_origen.timezone.zoneName;
-                        const nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
+                        let nowDate = moment().tz(utcDeparture).format("YYYY-MM-DD");
+                        nowDate = changeDateToDayDecember2019(nowDate, track.company.who)
                         //console.log("El momento para UTC del origen es " + utcDeparture + "con fecha " + nowDate);
                         if (dateSalidaConvert.toString() == nowDate.toString()) {
                             // console.log("misma fecha")

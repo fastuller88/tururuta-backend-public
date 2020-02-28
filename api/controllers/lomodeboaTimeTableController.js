@@ -132,19 +132,30 @@ exports.newTour = function(req, res) {
     const companyId = mongoose.Types.ObjectId(data.companyId);
     const timetableId = mongoose.Types.ObjectId(data.timetableId);
     console.log(
-        "Intentando registrar tours in tours en company " +
+        "New Tour - Intentando registrar tours in tours en company " +
         companyId +
         " timetable " +
         timetableId
     );
-
-    configTours(data).then(function(tours) {
-        //console.log(tours)
-        Tour.insertMany(tours, function(err) {
-            if (err) res.status(500).send({ message: err });
-            else res.status(200).send({ message: "OK" });
+    console.log(data)
+    if(data.data.length != 0){
+        configTours(data).then(function(tours) {
+            console.log("tours config" + tours)
+            Tour.insertMany(tours, function(err) {
+                if (err) res.status(500).send({ message: err });
+                else res.status(200).send({ message: "OK" });
+            }).catch(err => {
+                console.log(err)
+                res.status(500).send({ message: err });
         });
-    });
+
+        });        
+    }else{
+        console.log("vacio")
+        res.status(500).send({ message: "Entrada sin horarios" });
+    }
+
+
 };
 
 // obtener los tours de un determinado timetable
@@ -159,8 +170,10 @@ var configTours = function(data) {
                 err,
                 company
             ) {
-                if (err) console.log(err);
-                else {
+                if (err) {
+                    console.log(err);
+                    // reject(err)
+                }else {
                     let result = _.filter(company.routes, route => {
                         return route._id == tour.route._id;
                     });
@@ -177,6 +190,8 @@ var configTours = function(data) {
                         let departureSplit = departure.split(":");
                         departure = departureSplit[0] + ":" + departureSplit[1];
                         let amountDayDeparture = departureSplit[2];
+
+
                         let arrival_time = sumOfTimes(
                             departure,
                             track.duracion_horas + ":" + track.duracion_minutos
@@ -221,6 +236,10 @@ var configTours = function(data) {
                     if (listTours.length === data.data.length) {
                         //console.log(listTours)
                         resolve(listTours);
+                    }
+                    else{
+                        console.log("Ninguna coincidencia")
+                        // reject("Sin resultados")
                     }
                     //res.status(200).send({ message: "OK", data: result });
                 }

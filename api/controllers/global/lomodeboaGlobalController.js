@@ -12,7 +12,7 @@ var frontend = config.URLWEB;
 
 
 exports.listAllCompanies = function(req, res) {
-    console.log('Intentando recuperar empresas')
+    console.log('Intentando recuperar empresas GLOBAL')
     CompanyModel.find({ "status": "valid" }, function(err, companies) {
         if (err)
             res.status(500).send(err)
@@ -33,7 +33,7 @@ exports.listAllCompanies = function(req, res) {
 
 
 exports.getNextToursAllCompanies = function(req, res) {
-    console.log('Intentando recuperar tours de todas las empresas');
+    console.log('Intentando recuperar tours de todas las empresas GLOBAL');
     const data = req.body;
     let isGlobal = data.global ? true : false;
     let date_salida = data.departure;
