@@ -12,9 +12,9 @@ The central unit of inventory is **a seat on a route segment of a scheduled depa
 
 ## Start with the product workflow
 
-The [Tururuta user manual](https://github.com/fastuller88/tururuta-frontend/blob/docs/domain-documentation/docs/user-manual.md) is the first reference for the operator experience: configure places, routes and fares; plan departures; select seats; and manage tickets. The [original manual](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/doc/MainDoc.vue) lives in the frontend repository.
+The [Tururuta user manual](https://github.com/fastuller88/tururuta-frontend/blob/master/docs/user-manual.md) is the first reference for the operator experience: configure places, routes and fares; plan departures; select seats; and manage tickets. The [original manual](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/doc/MainDoc.vue) lives in the frontend repository.
 
-This repository documents the service behind that experience. Follow the [business-rule register](docs/business-rules.md) for observed behavior and migration decisions, the [document model](docs/data-model.md) for persistence, and the [API catalog](docs/api-reference.md) for request handling.
+This repository documents the service behind that experience. Follow the [business-rule register](docs/business-rules.md) for observed behavior and component responsibilities, the [document model](docs/data-model.md) for persistence, and the [API catalog](docs/api-reference.md) for request handling.
 
 | Configure | Plan | Reserve and sell | Synchronize |
 | --- | --- | --- | --- |
@@ -54,13 +54,13 @@ A template describes reusable departure settings. A timetable organizes planning
 
 ## Documentation
 
-- [User manual and original screen references](https://github.com/fastuller88/tururuta-frontend/blob/docs/domain-documentation/docs/user-manual.md)
+- [User manual and original screen references](https://github.com/fastuller88/tururuta-frontend/blob/master/docs/user-manual.md)
 - [Architecture and source map](docs/architecture.md)
-- [Business rules and migration decisions](docs/business-rules.md)
+- [Business rules and component responsibilities](docs/business-rules.md)
 - [MongoDB document model](docs/data-model.md)
 - [HTTP API catalog](docs/api-reference.md)
 - [Socket event contract](docs/realtime.md)
-- [Verification scenarios for modernization](docs/verification-plan.md)
+- [Functional walkthrough guide](docs/verification-plan.md)
 
 ## Technology and configuration
 
@@ -70,4 +70,8 @@ This documentation does not provide verified startup instructions. Prepare isola
 
 ## Documentation baseline
 
-Source revision: `c293e62c8492f02bd2cd16be956b00831a02cd58`. The API catalog is a static inventory; it distinguishes mounted routes, consumers and extracted field candidates. Business-rule entries separate observed behavior from intended invariants and decisions still requiring validation. No application logic is changed by this documentation.
+Source revision: `c293e62c8492f02bd2cd16be956b00831a02cd58`. The API catalog is a static inventory; it distinguishes mounted routes, consumers and extracted field candidates. Business-rule entries distinguish domain meaning from source behavior and identify component responsibilities. No application logic is changed by this documentation.
+
+## License
+
+Project-authored code and documentation are available under the [ISC License](LICENSE). Third-party dependencies and assets retain their respective licenses and notices; the project license does not relicense them.

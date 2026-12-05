@@ -31,4 +31,4 @@ sequenceDiagram
     B->>API: Reload seats
 ```
 
-Source: [src/components/admin/booking/Booking.vue:583](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/booking/Booking.vue#L583). This sequence describes historical notification ordering; the HTTP response must not be assumed to confirm every underlying write. Event emission is client-driven. For modernization, define server-owned publication after persistence, room access, duplicate-event handling and reconnect resynchronization.
+Source: [src/components/admin/booking/Booking.vue:583](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/booking/Booking.vue#L583). This sequence describes the client-driven notification order after HTTP responses. Storage operations belong to the HTTP controllers; room messages communicate updates to the other views.
