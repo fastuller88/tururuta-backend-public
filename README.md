@@ -72,6 +72,10 @@ This documentation does not provide verified startup instructions. Prepare isola
 
 Source revision: `c293e62c8492f02bd2cd16be956b00831a02cd58`. The API catalog is a static inventory; it distinguishes mounted routes, consumers and extracted field candidates. Business-rule entries distinguish domain meaning from source behavior and identify component responsibilities. No application logic is changed by this documentation.
 
+## Configuration
+
+See the [configuration reference](docs/configuration.md) before preparing an isolated demonstration.
+
 ## License
 
 Project-authored code and documentation are available under the [ISC License](LICENSE). Third-party dependencies and assets retain their respective licenses and notices; the project license does not relicense them.

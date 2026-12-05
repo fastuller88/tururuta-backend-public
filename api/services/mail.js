@@ -11,13 +11,13 @@ function enviarMail(mail){
         // create reusable transporter object using the default SMTP transport
         let transporter = nodemailer.createTransport({
             //service: 'gmail'
-            host: 'smtp.gmail.com',
+            host: process.env.SMTP_HOST,
             port: 587,
             //port: 465, //seguro
             //secure: true, // true for 465, false for other ports
             auth: {
-                user: 'smtp-user@example.invalid', // generated ethereal user
-                pass: 'EXAMPLE_SMTP_PASSWORD_NOT_VALID'  // generated ethereal password
+                user: process.env.SMTP_USER, // generated ethereal user
+                pass: process.env.SMTP_PASSWORD  // generated ethereal password
             }
         });
 
@@ -25,7 +25,7 @@ function enviarMail(mail){
         let mailOptions = {
             from: `"${config.APP_NAME}" <smtp-user@example.invalid>`, // sender address
             to: mail.destinatario, // list of receivers
-            bcc: 'fastuller88@gmail.com',
+            bcc: process.env.SMTP_BCC,
             subject: mail.asunto, // Subject line
             text: 'Hello world?', // plain text body
             html: mail.html // html body

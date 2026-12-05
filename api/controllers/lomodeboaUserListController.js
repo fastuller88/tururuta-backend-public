@@ -8,7 +8,7 @@ var mail = require('../services/mail');
 var services = require('../services/');
 var emailCheck = require('email-check');
 var bcrypt = require('bcryptjs');
-var kickbox = require('kickbox').client('EXAMPLE_KICKBOX_KEY_NOT_VALID').kickbox();
+var kickbox = require('kickbox').client(process.env.KICKBOX_API_KEY).kickbox();
 var BCRYPT_SALT_ROUNDS = 12;
 moment.locale('es');
 var mensajes = require('../services/contentMail')
