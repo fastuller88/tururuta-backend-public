@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/tururuta-logo.svg" width="300" alt="Tururuta" />
+</p>
+
 # Tururuta Backend
 
 Tururuta is the transport operations API behind company administration, departure planning and seat reservations. It connects reusable route configuration to dated journeys and manages tickets and shipments for those journeys.
@@ -5,6 +9,16 @@ Tururuta is the transport operations API behind company administration, departur
 The central unit of inventory is **a seat on a route segment of a scheduled departure**. A physical vehicle can operate many departures, and a seat's availability depends on the segment being sold.
 
 [Ecosystem overview](https://github.com/fastuller88/transport-platform) · [Administrative frontend](https://github.com/fastuller88/tururuta-frontend) · [Public booking channel](https://github.com/fastuller88/buscarfly-frontend)
+
+## Start with the product workflow
+
+The [Tururuta user manual](https://github.com/fastuller88/tururuta-frontend/blob/docs/domain-documentation/docs/user-manual.md) is the first reference for the operator experience: configure places, routes and fares; plan departures; select seats; and manage tickets. The [original manual](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/doc/MainDoc.vue) lives in the frontend repository.
+
+This repository documents the service behind that experience. Follow the [business-rule register](docs/business-rules.md) for observed behavior and migration decisions, the [document model](docs/data-model.md) for persistence, and the [API catalog](docs/api-reference.md) for request handling.
+
+| Configure | Plan | Reserve and sell | Synchronize |
+| --- | --- | --- | --- |
+| Companies, places, routes and fares | Templates, timetables and dated departures | Segment inventory, tickets and shipments | Seat-selection events within a departure room |
 
 ## Responsibilities
 
@@ -40,6 +54,7 @@ A template describes reusable departure settings. A timetable organizes planning
 
 ## Documentation
 
+- [User manual and original screen references](https://github.com/fastuller88/tururuta-frontend/blob/docs/domain-documentation/docs/user-manual.md)
 - [Architecture and source map](docs/architecture.md)
 - [Business rules and migration decisions](docs/business-rules.md)
 - [MongoDB document model](docs/data-model.md)
