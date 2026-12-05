@@ -28,7 +28,7 @@ The following field inventory is extracted from schema declarations, not sampled
 
 ## Holidays
 
-[api/models/lomodeboaHolidayModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaHolidayModel.js#L1)
+[api/models/lomodeboaHolidayModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaHolidayModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -47,7 +47,7 @@ Directly loaded by app.js.
 
 ## Offices
 
-[api/models/lomodeboaOfficesModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaOfficesModel.js#L1)
+[api/models/lomodeboaOfficesModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaOfficesModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -65,7 +65,7 @@ Directly loaded by app.js.
 
 ## Companies, Trayectos, Horarios
 
-[api/models/lomodeboaCompanieModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanieModel.js#L1)
+[api/models/lomodeboaCompanieModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanieModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -113,7 +113,7 @@ Directly loaded by app.js.
 
 ## Company_Offices
 
-[api/models/lomodeboaCompanyOfficesModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanyOfficesModel.js#L1)
+[api/models/lomodeboaCompanyOfficesModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanyOfficesModel.js#L1)
 
 No direct load found in app.js; retained as a historical declaration.
 
@@ -145,7 +145,7 @@ No direct load found in app.js; retained as a historical declaration.
 
 ## VirtualTransport
 
-[api/models/lomodeboaVirtualTransportModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaVirtualTransportModel.js#L1)
+[api/models/lomodeboaVirtualTransportModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaVirtualTransportModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -161,7 +161,7 @@ Directly loaded by app.js.
 
 ## Places_
 
-[api/models/lomodeboaPlacesModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaPlacesModel.js#L1)
+[api/models/lomodeboaPlacesModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaPlacesModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -185,7 +185,7 @@ Directly loaded by app.js.
 
 ## DetailPayment, Payments
 
-[api/models/lomodeboaPaymentsModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaPaymentsModel.js#L1)
+[api/models/lomodeboaPaymentsModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaPaymentsModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -219,7 +219,7 @@ Directly loaded by app.js.
 
 ## Company_Places
 
-[api/models/lomodeboaCompanyPlacesModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanyPlacesModel.js#L1)
+[api/models/lomodeboaCompanyPlacesModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanyPlacesModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -251,7 +251,7 @@ Directly loaded by app.js.
 
 ## Accounting_Methods
 
-[api/models/lomodeboaAccountingMethodsModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaAccountingMethodsModel.js#L1)
+[api/models/lomodeboaAccountingMethodsModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaAccountingMethodsModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -267,7 +267,7 @@ Directly loaded by app.js.
 
 ## Companies_, Routes, Schedules
 
-[api/models/lomodeboaCompanyModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanyModel.js#L1)
+[api/models/lomodeboaCompanyModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanyModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -401,7 +401,7 @@ Directly loaded by app.js.
 
 ## Companies_, Routes, Schedules
 
-[api/models/lomodeboaCompanyModelOld.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanyModelOld.js#L1)
+[api/models/lomodeboaCompanyModelOld.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaCompanyModelOld.js#L1)
 
 No direct load found in app.js; retained as a historical declaration.
 
@@ -485,7 +485,7 @@ No direct load found in app.js; retained as a historical declaration.
 
 ## Counters, Tours
 
-[api/models/lomodeboaTimeTableModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaTimeTableModel.js#L1)
+[api/models/lomodeboaTimeTableModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaTimeTableModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -587,7 +587,7 @@ Directly loaded by app.js.
 
 ## Places
 
-[api/models/lomodeboaPlaceModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaPlaceModel.js#L1)
+[api/models/lomodeboaPlaceModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaPlaceModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -606,7 +606,7 @@ Directly loaded by app.js.
 
 ## Clients
 
-[api/models/lomodeboaClientsModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaClientsModel.js#L1)
+[api/models/lomodeboaClientsModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaClientsModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -624,7 +624,7 @@ Directly loaded by app.js.
 
 ## Users
 
-[api/models/lomodeboaUserModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaUserModel.js#L1)
+[api/models/lomodeboaUserModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaUserModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -649,7 +649,7 @@ Directly loaded by app.js.
 
 ## Booking
 
-[api/models/lomodeboaBookingModel.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaBookingModel.js#L1)
+[api/models/lomodeboaBookingModel.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/lomodeboaBookingModel.js#L1)
 
 Directly loaded by app.js.
 
@@ -682,7 +682,7 @@ Directly loaded by app.js.
 
 ## TransportType
 
-[api/models/config/lomodeboaTransportType.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/config/lomodeboaTransportType.js#L1)
+[api/models/config/lomodeboaTransportType.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/models/config/lomodeboaTransportType.js#L1)
 
 Directly loaded by app.js.
 

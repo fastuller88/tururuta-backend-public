@@ -8,11 +8,11 @@ Tururuta is the transport operations API behind company administration, departur
 
 The central unit of inventory is **a seat on a route segment of a scheduled departure**. A physical vehicle can operate many departures, and a seat's availability depends on the segment being sold.
 
-[Ecosystem overview](https://github.com/fastuller88/transport-platform) · [Administrative frontend](https://github.com/fastuller88/tururuta-frontend) · [Public booking channel](https://github.com/fastuller88/buscarfly-frontend)
+[Ecosystem overview](https://github.com/fastuller88/transport-platform) · [Administrative frontend](https://github.com/fastuller88/tururuta-frontend-public) · [Public booking channel](https://github.com/fastuller88/buscarfly-frontend-public)
 
 ## Start with the product workflow
 
-The [Tururuta user manual](https://github.com/fastuller88/tururuta-frontend/blob/master/docs/user-manual.md) is the first reference for the operator experience: configure places, routes and fares; plan departures; select seats; and manage tickets. The [original manual](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/doc/MainDoc.vue) lives in the frontend repository.
+The [Tururuta user manual](https://github.com/fastuller88/tururuta-frontend-public/blob/master/docs/user-manual.md) is the first reference for the operator experience: configure places, routes and fares; plan departures; select seats; and manage tickets. The [original manual](https://github.com/fastuller88/tururuta-frontend-public/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/doc/MainDoc.vue) lives in the frontend repository.
 
 This repository documents the service behind that experience. Follow the [business-rule register](docs/business-rules.md) for observed behavior and component responsibilities, the [document model](docs/data-model.md) for persistence, and the [API catalog](docs/api-reference.md) for request handling.
 
@@ -54,7 +54,7 @@ A template describes reusable departure settings. A timetable organizes planning
 
 ## Documentation
 
-- [User manual and original screen references](https://github.com/fastuller88/tururuta-frontend/blob/master/docs/user-manual.md)
+- [User manual and original screen references](https://github.com/fastuller88/tururuta-frontend-public/blob/master/docs/user-manual.md)
 - [Architecture and source map](docs/architecture.md)
 - [Business rules and component responsibilities](docs/business-rules.md)
 - [MongoDB document model](docs/data-model.md)

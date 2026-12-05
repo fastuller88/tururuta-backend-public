@@ -5,10 +5,10 @@
 
 | File | Responsibility |
 | --- | --- |
-| [app.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/app.js#L1) | Registers Mongoose models and Express route modules; configures body parsing, uploads and CORS. |
-| [server.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/server.js#L1) | Starts HTTP and Socket.IO; manages room joins and notification forwarding. |
-| [db.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/db.js#L1) | Selects the MongoDB connection. |
-| [api/services/middleware.js:63](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/services/middleware.js#L63) | Route-level user status and role checks. |
+| [app.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/app.js#L1) | Registers Mongoose models and Express route modules; configures body parsing, uploads and CORS. |
+| [server.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/server.js#L1) | Starts HTTP and Socket.IO; manages room joins and notification forwarding. |
+| [db.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/db.js#L1) | Selects the MongoDB connection. |
+| [api/services/middleware.js:63](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/services/middleware.js#L63) | Route-level user status and role checks. |
 
 
 
@@ -17,13 +17,13 @@
 
 | Area | Source | Documents |
 | --- | --- | --- |
-| Company configuration | [api/controllers/admin/lomodeboaAdminController.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/admin/lomodeboaAdminController.js#L1) | Companies_: routes, drivers, vehicles, templates and fares |
-| Places | [api/controllers/lomodeboaPlaceListController.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaPlaceListController.js#L1) | Company_Places and geographic catalogs |
-| Planning | [api/controllers/lomodeboaTimeTableController.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaTimeTableController.js#L1) | Companies_ timetable configuration and Tours |
-| Reservations and tickets | [api/controllers/lomodeboaHorarioListController.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaHorarioListController.js#L1) | Tours.seats.booking_tracks, Payments, Clients and Counters |
-| Shipments | [api/controllers/lomodeboaShipmentController.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaShipmentController.js#L1) | Tours.shipments and Payments |
-| Public company directory | [api/controllers/global/lomodeboaGlobalController.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/global/lomodeboaGlobalController.js#L1) | Reduced company projection for BuscarFly |
-| Staff | [api/controllers/lomodeboaUserListController.js:1](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaUserListController.js#L1) | Users and company membership |
+| Company configuration | [api/controllers/admin/lomodeboaAdminController.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/admin/lomodeboaAdminController.js#L1) | Companies_: routes, drivers, vehicles, templates and fares |
+| Places | [api/controllers/lomodeboaPlaceListController.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaPlaceListController.js#L1) | Company_Places and geographic catalogs |
+| Planning | [api/controllers/lomodeboaTimeTableController.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaTimeTableController.js#L1) | Companies_ timetable configuration and Tours |
+| Reservations and tickets | [api/controllers/lomodeboaHorarioListController.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaHorarioListController.js#L1) | Tours.seats.booking_tracks, Payments, Clients and Counters |
+| Shipments | [api/controllers/lomodeboaShipmentController.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaShipmentController.js#L1) | Tours.shipments and Payments |
+| Public company directory | [api/controllers/global/lomodeboaGlobalController.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/global/lomodeboaGlobalController.js#L1) | Reduced company projection for BuscarFly |
+| Staff | [api/controllers/lomodeboaUserListController.js:1](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/api/controllers/lomodeboaUserListController.js#L1) | Users and company membership |
 
 
 

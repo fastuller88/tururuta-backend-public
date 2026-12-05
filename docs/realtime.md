@@ -1,6 +1,6 @@
 # Socket.IO contract
 
-Socket.IO is attached to the server in [server.js:7](https://github.com/fastuller88/tururuta-backend/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/server.js#L7). The room key is a departure identifier, `idTour`. Clients may display different segments of the same departure.
+Socket.IO is attached to the server in [server.js:7](https://github.com/fastuller88/tururuta-backend-public/blob/797aca048fe0adb4a45607ce24ea7bf8ac6b51ea/server.js#L7). The room key is a departure identifier, `idTour`. Clients may display different segments of the same departure.
 
 
 | Direction | Event | Payload / effect |
@@ -31,4 +31,4 @@ sequenceDiagram
     B->>API: Reload seats
 ```
 
-Source: [src/components/admin/booking/Booking.vue:583](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/booking/Booking.vue#L583). This sequence describes the client-driven notification order after HTTP responses. Storage operations belong to the HTTP controllers; room messages communicate updates to the other views.
+Source: [src/components/admin/booking/Booking.vue:583](https://github.com/fastuller88/tururuta-frontend-public/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/booking/Booking.vue#L583). This sequence describes the client-driven notification order after HTTP responses. Storage operations belong to the HTTP controllers; room messages communicate updates to the other views.
