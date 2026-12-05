@@ -70,7 +70,7 @@ This documentation does not provide verified startup instructions. Prepare isola
 
 ## Documentation baseline
 
-Source revision: `c293e62c8492f02bd2cd16be956b00831a02cd58`. The API catalog is a static inventory; it distinguishes mounted routes, consumers and extracted field candidates. Business-rule entries distinguish domain meaning from source behavior and identify component responsibilities. No application logic is changed by this documentation.
+Source revision: `797aca048fe0adb4a45607ce24ea7bf8ac6b51ea`. The API catalog is a static inventory; it distinguishes mounted routes, consumers and extracted field candidates. Business-rule entries distinguish domain meaning from source behavior and identify component responsibilities. No application logic is changed by this documentation.
 
 ## Configuration
 
